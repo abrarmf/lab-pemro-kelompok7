@@ -2,7 +2,7 @@
 window.CONFIG = {
   product: "BeresKos",
   /* Nomor WhatsApp tim dengan kode negara, tanpa tanda +. Contoh: "6281234567890" */
-  waNumber: "",
+  waNumber: "628126111055",
   metaPixelId: "",
   ga4Id: "",
   /* Paket langganan. Kuota cucian dan minimal kamar masih asumsi, sesuaikan setelah uji coba. */
