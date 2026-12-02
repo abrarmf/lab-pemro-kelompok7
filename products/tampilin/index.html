@@ -2,26 +2,28 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tampilin: Pendamping Digital UMKM</title>
-  <meta name="description" content="Bantu UMKM tampil di Google Maps dan media sosial: cek skor digital, teks profil siap pakai, kalender konten 30 hari, halaman link, dan pantauan performa.">
-  <meta property="og:title" content="Tampilin: Pendamping Digital UMKM">
-  <meta property="og:description" content="Bikin usahamu mudah ditemukan pembeli, tanpa sewa agensi.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tampilin: Bikin UMKM Mudah Ditemukan Pembeli</title>
+  <meta name="description" content="Cek skor digital usahamu dalam 3 menit, lalu ikuti rencana langkah demi langkah agar tampil di Google Maps, Instagram, dan WhatsApp.">
+  <meta property="og:title" content="Tampilin: UMKM tampil di Google Maps dan media sosial">
+  <meta property="og:description" content="Satu langkah yang jelas setiap hari, lengkap dengan teks siap tempel.">
+  <meta name="theme-color" content="#db2777">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav class="nav">
     <div class="container">
-      <a class="logo" href="./"><span class="logo-mark">T</span>Tampilin</a>
+      <a class="logo" href="./"><span class="logo-mark" data-icon="sparkle"></span>Tampilin</a>
       <div class="nav-links">
-        <a href="#fitur">Fitur</a>
+        <a href="#cara">Cara kerja</a>
+        <a href="#alat">Alat</a>
         <a href="#harga">Harga</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="app.html">Cek skor gratis</a>
+        <a class="nav-pc" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="app.html" data-track="nav">Cek skor gratis</a>
       </div>
     </div>
   </nav>
@@ -29,126 +31,109 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Pendamping digital untuk UMKM</span>
-        <h1>Bikin usahamu mudah ditemukan pembeli, tanpa sewa agensi.</h1>
-        <p class="lead">Cek seberapa siap usahamu tampil di Google Maps dan media sosial, lalu dapatkan teks profil, ide konten 30 hari, dan halaman link yang siap dipakai hari ini.</p>
+        <span class="eyebrow">Untuk UMKM yang belum terlihat online</span>
+        <h1>Pembeli mencari di Maps. <span class="mark">Usahamu ada?</span></h1>
+        <p class="lead">Jawab 11 pertanyaan singkat, dapatkan skor digital, lalu kerjakan satu langkah yang jelas setiap hari. Teks profil, bio, dan caption sudah disiapkan.</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="app.html" data-cta="hero">Cek skor digital gratis</a>
-          <a class="btn btn-ghost btn-lg" href="#fitur">Lihat fitur</a>
+          <a class="btn btn-primary btn-lg" href="app.html" data-track="hero">Cek skor digital, 3 menit</a>
+          <a class="btn btn-ghost btn-lg" href="#harga">Mau dikerjakan tim?</a>
         </div>
-        <p class="hero-note">Selesai dalam 5 menit. Tidak perlu daftar akun.</p>
+        <p class="small muted" style="margin-top:14px">Gratis. Tanpa daftar akun. Data tersimpan di HP-mu.</p>
       </div>
-      <div class="mock-phone" aria-hidden="true">
-        <div class="inner">
-          <div class="avatar">B</div>
-          <b>Bakso Pak Darmo</b>
-          <div class="small muted">Bakso urat & mie ayam · Tembalang</div>
-          <div class="small muted" style="margin-bottom:12px">Buka 10.00–21.00</div>
-          <span class="link-btn primary">Pesan lewat WhatsApp</span>
-          <span class="link-btn">Lihat lokasi di Google Maps</span>
-          <span class="link-btn">Instagram @baksopakdarmo</span>
-          <span class="link-btn">Menu & harga</span>
-        </div>
+      <div class="hero-card" aria-hidden="true">
+        <span class="sticker pink">Contoh hasil</span>
+        <div class="small muted" style="font-weight:700">Skor digital Bakso Pak Darmo</div>
+        <div class="score-jump"><span class="from">35</span><span data-icon="arrowRight"></span><span class="to">80</span></div>
+        <div class="task done"><span data-icon="check"></span>Daftar di Google Maps</div>
+        <div class="task done"><span data-icon="check"></span>Isi jam buka dan nomor WA</div>
+        <div class="task done"><span data-icon="check"></span>Pasang bio Instagram</div>
+        <div class="task"><span data-icon="arrowRight"></span>Kumpulkan 10 ulasan pertama</div>
+        <div class="task"><span data-icon="clock"></span>Posting 2 kali seminggu</div>
       </div>
     </div>
   </header>
 
-  <section class="section alt">
+  <section class="section" id="cara">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Masalahnya</span>
-        <h2>Banyak usaha bagus yang tidak ditemukan pembeli</h2>
+      <div class="section-head"><span class="eyebrow">Cara kerja</span><h2>Dari "belum ketemu" jadi "sering dicari"</h2></div>
+      <div class="chapters">
+        <div class="chapter"><span class="num">1</span><h3>Cek skor dalam 3 menit</h3><p>Isi profil usaha dan jawab 11 pertanyaan sudah/belum. Kamu langsung tahu posisi usahamu di dunia digital.</p></div>
+        <div class="chapter"><span class="num">2</span><h3>Kerjakan satu langkah per hari</h3><p>Tampilin mengurutkan langkah dari yang paling berdampak. Setiap langkah punya panduan dan teks siap tempel.</p></div>
+        <div class="chapter"><span class="num">3</span><h3>Pantau pembeli yang datang</h3><p>Catat kunjungan profil, chat, dan pesanan dari online setiap minggu untuk melihat perkembangannya.</p></div>
       </div>
-      <div class="grid grid-3">
-        <div class="stat"><b>39,7%</b>UMKM yang sudah terhubung ke ekosistem digital, sekitar 25,5 juta dari 65,46 juta UMKM (Juli 2024)</div>
-        <div class="stat"><b>229 juta</b>pengguna internet Indonesia pada 2025, sebagian besar lewat smartphone</div>
-        <div class="stat"><b>Rp3–7 juta</b>per bulan biaya agensi untuk paket pemasaran digital UMKM, terlalu mahal bagi usaha mikro</div>
-      </div>
-      <p class="source-note">Sumber: data Kementerian UMKM (Juli 2024), Survei APJII 2025, Hashmeta (2026).</p>
+      <div class="center" style="margin-top:32px"><a class="btn btn-primary btn-lg" href="app.html" data-track="chapter">Mulai langkah pertama</a></div>
     </div>
   </section>
 
-  <section class="section" id="fitur">
+  <section class="section alt" id="alat" style="border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Fitur</span>
-        <h2>Dari belum terlihat sampai rutin tampil</h2>
-      </div>
-      <div class="grid grid-3">
-        <div class="card"><div class="icon-bubble">🎯</div><h3>Skor digital</h3><p class="muted">Checklist 11 poin untuk Google Maps, media sosial, WhatsApp Business, dan marketplace, lengkap dengan prioritas yang perlu dikerjakan.</p></div>
-        <div class="card"><div class="icon-bubble">✍️</div><h3>Teks profil siap pakai</h3><p class="muted">Deskripsi Google Maps, bio Instagram, dan pesan sambutan WhatsApp Business dari data usahamu.</p></div>
-        <div class="card"><div class="icon-bubble">🗓️</div><h3>Kalender konten 30 hari</h3><p class="muted">Ide posting harian dengan caption dan tagar lokal. Tinggal salin, foto produk, lalu unggah.</p></div>
-        <div class="card"><div class="icon-bubble">🔗</div><h3>Halaman link usaha</h3><p class="muted">Satu halaman berisi tombol pesan WhatsApp, lokasi, Instagram, dan daftar harga untuk dipasang di bio.</p></div>
-        <div class="card"><div class="icon-bubble">📈</div><h3>Pantau performa</h3><p class="muted">Catat jumlah tayangan Google Maps, pengikut, dan chat masuk tiap minggu untuk melihat perkembangan.</p></div>
-        <div class="card"><div class="icon-bubble">🤝</div><h3>Dibantu tim</h3><p class="muted">Tidak sempat mengerjakan sendiri? Tim Tampilin bisa membantu menyiapkan profil sampai rapi.</p></div>
+      <div class="section-head"><span class="eyebrow">Alat di dalamnya</span><h2>Semua teks dan rencana, tinggal salin</h2></div>
+      <div class="tools">
+        <div class="card"><span data-icon="pin"></span><h3>Deskripsi Google Maps</h3><p>Ditulis dari data usahamu, pas dengan batas 750 karakter Google.</p></div>
+        <div class="card"><span data-icon="insta"></span><h3>Tiga pilihan bio Instagram</h3><p>Berisi lokasi, jam buka, dan ajakan pesan dalam 150 karakter.</p></div>
+        <div class="card"><span data-icon="calendar"></span><h3>Kalender konten 30 hari</h3><p>Tema harian, ide foto, caption, dan hashtag lokal. Tandai yang sudah diposting.</p></div>
+        <div class="card"><span data-icon="star"></span><h3>Balas dan minta ulasan</h3><p>Balasan sopan untuk ulasan bintang 1 sampai 5, plus pesan minta ulasan.</p></div>
+        <div class="card"><span data-icon="link"></span><h3>Halaman link usaha</h3><p>Satu halaman berisi tombol WhatsApp, lokasi Maps, Instagram, dan daftar produk.</p></div>
+        <div class="card"><span data-icon="megaphone"></span><h3>Caption promo instan</h3><p>Isi produk, harga promo, dan tanggal berakhir. Caption siap posting.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="harga">
+  <section class="section" id="harga">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Harga</span>
-        <h2>Kerjakan sendiri gratis, atau minta dibantu</h2>
+      <div class="section-head"><span class="eyebrow">Harga</span><h2>Kerjakan sendiri gratis, atau serahkan ke tim</h2><p class="muted">Paket dibantu tim dikerjakan oleh tim Tampilin dan dibayar lewat WhatsApp.</p></div>
+      <div class="plans four">
+        <div class="card plan"><h3>Mandiri</h3><div class="price">Rp0</div><p class="muted small">Semua alat, kerjakan sendiri.</p>
+          <ul class="check-list"><li><span data-icon="check"></span>Skor dan rencana langkah</li><li><span data-icon="check"></span>Teks profil dan bio</li><li><span data-icon="check"></span>Kalender konten 30 hari</li><li><span data-icon="check"></span>Halaman link usaha</li></ul>
+          <a class="btn btn-ghost btn-block" href="app.html" data-track="plan-free">Mulai gratis</a></div>
+        <div class="card plan"><h3 data-l="setup.nama">Setup Google Maps</h3><div class="price"><span data-p="setup">Rp99.000</span><small> sekali</small></div><p class="muted small">Usahamu muncul di Maps, rapi.</p>
+          <ul class="check-list"><li><span data-icon="check"></span>Daftar dan bantu verifikasi</li><li><span data-icon="check"></span>Deskripsi, jam, kategori</li><li><span data-icon="check"></span>Unggah 10 foto pertama</li><li><span data-icon="check"></span>QR minta ulasan siap cetak</li></ul>
+          <button class="btn btn-ghost btn-block" data-svc="setup">Pesan setup</button></div>
+        <div class="card plan featured"><span class="sticker pink" style="align-self:flex-start">Paling dicari</span><h3 data-l="tampil.nama" style="margin-top:10px">Paket Tampil</h3><div class="price"><span data-p="tampil">Rp249.000</span><small>/bulan</small></div><p class="small">Kami yang mengurus akunmu.</p>
+          <ul class="check-list"><li><span data-icon="check"></span>12 konten Instagram per bulan</li><li><span data-icon="check"></span>Balas ulasan Google</li><li><span data-icon="check"></span>Perbarui foto dan promo di Maps</li><li><span data-icon="check"></span>Laporan bulanan</li></ul>
+          <button class="btn btn-primary btn-block" data-svc="tampil">Pesan Paket Tampil</button></div>
+        <div class="card plan"><h3 data-l="laris.nama">Paket Laris</h3><div class="price"><span data-p="laris">Rp499.000</span><small>/bulan</small></div><p class="muted small">Tampil plus iklan berbayar.</p>
+          <ul class="check-list"><li><span data-icon="check"></span>Semua isi Paket Tampil</li><li><span data-icon="check"></span>Setup dan kelola iklan Meta</li><li><span data-icon="check"></span>Toko di marketplace</li><li><span data-icon="check"></span>Laporan mingguan</li></ul>
+          <button class="btn btn-ghost btn-block" data-svc="laris">Pesan Paket Laris</button></div>
       </div>
-      <div class="grid grid-2" style="max-width:820px;margin:0 auto">
-        <div class="card price-card">
-          <h3>Mandiri</h3>
-          <div class="price">Gratis</div>
-          <ul class="check-list">
-            <li>Cek skor digital dan daftar prioritas</li>
-            <li>Teks profil Google Maps, Instagram, WhatsApp</li>
-            <li>Kalender konten 30 hari</li>
-            <li>Halaman link usaha yang bisa diunduh</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="app.html">Mulai sekarang</a>
-        </div>
-        <div class="card price-card featured">
-          <span class="badge" style="align-self:flex-start">Harga uji coba</span>
-          <h3 style="margin-top:10px">Dibantu Tim</h3>
-          <div class="price">Hubungi kami</div>
-          <ul class="check-list">
-            <li>Pendaftaran dan verifikasi Google Maps</li>
-            <li>Penataan profil Instagram dan WhatsApp Business</li>
-            <li>Halaman link usaha dipasang online</li>
-            <li>Laporan perkembangan bulanan</li>
-          </ul>
-          <button class="btn btn-primary btn-block" data-event="Lead" data-cta="harga-dibantu" data-wa="Halo Tampilin, saya pemilik usaha dan ingin dibantu supaya usaha saya tampil di Google Maps dan Instagram. Nama usaha: ... Jenis usaha: ... Lokasi: ...">Tanya lewat WhatsApp</button>
-        </div>
-      </div>
+      <p class="small muted" style="margin-top:16px">Biaya iklan (saldo iklan Meta) tidak termasuk dalam harga paket.</p>
     </div>
   </section>
 
-  <section class="section" id="faq">
-    <div class="container" style="max-width:760px">
-      <div class="section-head"><h2>Pertanyaan yang sering muncul</h2></div>
+  <section class="section alt" id="faq" style="border-top:2px solid var(--ink)">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang sering muncul</h2></div>
       <div class="faq">
-        <details><summary>Saya tidak paham teknologi. Apakah bisa?</summary><p>Bisa. Kamu cukup mengisi data usaha seperti nama, lokasi, produk, dan jam buka. Tampilin menyusun teksnya, kamu tinggal menyalin.</p></details>
-        <details><summary>Apakah Tampilin mendaftarkan usaha saya ke Google Maps?</summary><p>Pada paket Mandiri, Tampilin memberi langkah dan teks yang dibutuhkan, sedangkan pendaftaran dilakukan sendiri. Pada paket Dibantu Tim, tim kami yang mengerjakannya bersamamu.</p></details>
-        <details><summary>Usaha apa saja yang cocok?</summary><p>Kuliner, fashion, jasa, kecantikan, kerajinan, dan toko kelontong. Kalender kontennya menyesuaikan jenis usaha.</p></details>
-        <details><summary>Data usaha saya disimpan di mana?</summary><p>Di browser perangkatmu sendiri. Tampilin tidak mengirim data usahamu ke server.</p></details>
+        <details><summary>Saya tidak paham teknologi. Bisa pakai?</summary><div>Bisa. Setiap langkah ditulis dengan bahasa sehari-hari dan dilengkapi teks yang tinggal disalin. Kalau tetap ingin dibantu, pilih paket yang dikerjakan tim.</div></details>
+        <details><summary>Apakah harus punya toko fisik?</summary><div>Tidak. Usaha rumahan tetap bisa tampil di Google Maps dengan area layanan, dan semua alat lain tetap berguna.</div></details>
+        <details><summary>Berapa lama sampai terlihat hasilnya?</summary><div>Profil Google biasanya aktif setelah verifikasi selesai. Pertumbuhan pengunjung bergantung pada foto, ulasan, dan konsistensi posting, jadi pantau angkanya setiap minggu.</div></details>
+        <details><summary>Data usaha saya disimpan di mana?</summary><div>Di browser perangkatmu sendiri. Tim Tampilin hanya menerima data yang kamu kirim lewat WhatsApp saat memesan layanan.</div></details>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="container">
-      <div class="cta-band">
-        <h2>Berapa skor digital usahamu?</h2>
-        <p>Cek dalam 5 menit dan dapatkan langkah perbaikan yang paling berpengaruh.</p>
-        <a class="btn btn-primary btn-lg" href="app.html" data-cta="footer">Cek skor gratis</a>
-      </div>
+      <div class="cta-band"><h2>Tiga menit lagi, kamu tahu harus mulai dari mana</h2><p>Cek skor digital usahamu sekarang, gratis.</p><a class="btn btn-lg" href="app.html" data-track="footer">Cek skor digital</a></div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© <span data-year></span> Tampilin, produk Kelompok 7 Lab Pemrograman, Bisnis Digital Undip.</span>
-      <a href="../../">Produk lain dari Kelompok 7</a>
-    </div>
-  </footer>
-
+  <footer class="footer" style="border-top:2px solid var(--ink)"><div class="container"><span>© <span data-year></span> Tampilin · Kelompok 7 Lab Pemrograman</span><a href="../../">Produk lainnya</a></div></footer>
   <script src="config.js"></script>
   <script src="../_shared/kit.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var L = (window.CONFIG || {}).layanan || {};
+      Kit.$$("[data-p]").forEach(function (el) { if (L[el.dataset.p]) el.textContent = Kit.rp(L[el.dataset.p].harga); });
+      Kit.$$("[data-l]").forEach(function (el) { var k = el.dataset.l.split(".")[0]; if (L[k]) el.textContent = L[k].nama; });
+      Kit.$$("[data-svc]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = L[b.dataset.svc]; if (!s) return;
+          Kit.openWa("Halo Tampilin, saya tertarik " + s.nama + " (" + Kit.rp(s.harga) + "/" + s.satuan + ") untuk usaha saya.", "InitiateCheckout", { plan: s.nama, value: s.harga, currency: "IDR" });
+        });
+      });
+      Kit.$$("[data-track]").forEach(function (a) { a.addEventListener("click", function () { Kit.track("ClickCTA", { cta: a.dataset.track }); }); });
+    });
+  </script>
 </body>
 </html>

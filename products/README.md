@@ -11,6 +11,35 @@ Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun da
 | `bereskos/` | BeresKos, langganan laundry dan bersih kamar | 46 | `index.html`, `app.html` (jadwal penghuni) |
 | `_shared/` | Komponen bersama | - | `base.css`, `kit.js` |
 
+## Tampilan HP, tablet, dan PC
+
+Setiap aplikasi memakai satu markup dengan tiga tata letak (`_shared/base.css`):
+
+| Layar | Lebar | Navigasi | Isi |
+|---|---|---|---|
+| HP | di bawah 768px | menu bawah (maks. 5 ikon), jendela muncul dari bawah | satu kolom, tabel berubah jadi kartu |
+| Tablet/iPad | 768–1179px | rel ikon di kiri | dua kolom |
+| PC | 1180px ke atas | sidebar penuh dengan kartu paket | tiga sampai empat kolom |
+
+Setiap produk punya gaya sendiri sesuai bidangnya: PesanDulu bergaya nota dapur, Tampilin neo-brutalis berani, Responin seperti lembar jurnal akademik, KelolaKos dasbor properti dengan denah kamar, dan BeresKos segar dengan strip jadwal mingguan.
+
+## Validasi isian
+
+Semua form memakai `Kit.form` di `_shared/kit.js`. Aturannya ditulis sebagai atribut di HTML:
+
+| Atribut | Arti |
+|---|---|
+| `data-type="int"` / `"money"` / `"dec"` | hanya angka; uang otomatis diberi titik ribuan; desimal untuk berat (kg) |
+| `data-type="phone"` | nomor WhatsApp Indonesia 10–13 digit, disimpan sebagai 62… |
+| `data-type="name"` | huruf saja, angka otomatis dibuang |
+| `data-type="url"` + `data-hosts` | tautan wajib dari domain tertentu (misalnya Google Form) |
+| `data-type="date"` + `data-min-date` / `data-max-date` | batas tanggal, misalnya `today+2` |
+| `min`, `max`, `minlength`, `maxlength`, `required` | batas nilai dan panjang |
+| `data-gte="#idLain"` | nilai tidak boleh lebih kecil dari isian lain (usia maks, tanggal kirim) |
+| `data-pattern` + `data-pattern-msg` | pola khusus, misalnya nomor kamar atau kode undangan |
+
+Pesan galat muncul tepat di bawah isian, dalam bahasa Indonesia.
+
 ## Sebelum dipasarkan (Tahap 4)
 
 Setiap produk punya `config.js`. Isi tiga hal ini:
@@ -44,5 +73,11 @@ Lalu buka `http://localhost:8000/`.
 - Data pengguna disimpan di `localStorage` browser masing-masing, belum ada server atau database.
 - Responin dan BeresKos memakai pendekatan concierge: permintaan pengguna dikirim ke tim lewat WhatsApp dan dijalankan manual oleh tim selama masa uji coba.
 - KelolaKos, Tampilin, dan PesanDulu sudah bisa dipakai penuh oleh satu pengguna di satu perangkat. KelolaKos menyediakan cadangan data ke file JSON.
-- Harga yang tampil: Responin Rp50.000 per survei (sekitar 100 responden) dan BeresKos Rp50.000 per minggu. KelolaKos, Tampilin, dan PesanDulu masih gratis selama uji coba sampai harga diputuskan.
-- Kuota laundry BeresKos (5 kg per minggu) dan minimal 5 kamar per gedung masih asumsi di `config.js`.
+- Semua harga ada di `config.js` tiap produk dan masih **harga usulan**. Ubah di sana bila kelompok memutuskan lain; halaman landing dan aplikasi ikut berubah.
+  - Responin: Rp500 per responden, +Rp100 per kategori filter, kilat +25%, diskon 10% (200+) dan 15% (400+). Paket Hemat 50, Cepat 100, Skripsi Pro 200 responden.
+  - KelolaKos: Gratis 5 kamar; Pro Rp5.000 per kamar per bulan (minimal Rp25.000); Juragan Rp149.000 per bulan.
+  - Tampilin: mandiri gratis; Setup Google Maps Rp99.000 sekali; Paket Tampil Rp249.000 dan Paket Laris Rp499.000 per bulan.
+  - PesanDulu: Gratis (1 batch aktif, 30 pesanan per bulan, 8 menu); Pro Rp29.000 dan Bisnis Rp79.000 per bulan.
+  - BeresKos: Hemat Rp35.000, Reguler Rp50.000, Plus Rp75.000 per minggu; tambahan setrika, ekspres, dan kelebihan berat.
+- Uji coba Pro (KelolaKos, PesanDulu) dicatat di browser. Pembayaran langganan tetap lewat WhatsApp tim, dan setiap tombol bayar mengirim event `InitiateCheckout` beserta nilainya untuk perhitungan ROAS.
+- Kuota laundry dan minimal 5 kamar per gedung BeresKos masih asumsi di `config.js`.

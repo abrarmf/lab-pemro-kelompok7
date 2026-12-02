@@ -1,18 +1,167 @@
+/* PesanDulu: nuansa dapur dan nota. Terakota hangat, kertas krem, huruf serif untuk judul,
+   kartu bergaya nota dengan tepi sobek dan garis putus-putus. */
 :root {
-  --brand: #be123c;
-  --brand-ink: #9f1239;
-  --brand-soft: #fff0f3;
-  --accent: #f59e0b;
-  --bg-alt: #fbf6f7;
+  --brand: #c2410c;
+  --brand-ink: #9a3412;
+  --on-brand: #ffffff;
+  --brand-soft: #ffedd5;
+  --accent: #3f6212;
+  --on-accent: #ffffff;
+  --bg: #fffaf3;
+  --bg-alt: #fdf3e6;
+  --surface: #ffffff;
+  --paper: #fffdf8;
+  --ink: #292524;
+  --muted: #57534e;
+  --line: #eadfce;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(68, 40, 20, .06), 0 10px 28px -12px rgba(68, 40, 20, .18);
+  --font-head: "Playfair Display", Georgia, serif;
+  --font-body: "Karla", system-ui, sans-serif;
+  --font-mono: "Courier Prime", ui-monospace, monospace;
 }
-.hero { background: radial-gradient(900px 420px at 90% 0%, #ffe4ea 0%, transparent 60%); }
-.chat-mock { background: #e7ddd3; border-radius: 18px; padding: 18px; display: grid; gap: 10px; box-shadow: var(--shadow); }
-.bubble { background: #fff; border-radius: 12px; padding: 10px 12px; font-size: .88rem; max-width: 88%; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
-.bubble.me { background: #d9fdd3; justify-self: end; }
-.bubble code { font-size: .75rem; color: var(--muted); word-break: break-all; }
-.menu-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.stepper { display: flex; align-items: center; gap: 8px; flex: none; }
-.stepper button { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
-.stepper span { min-width: 22px; text-align: center; font-weight: 800; }
-.total-bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 14px 0; margin-top: 20px; }
-.order-card .items { margin: 8px 0; padding-left: 18px; }
+h1, h2 { font-weight: 800; letter-spacing: -.01em; }
+h3 { font-family: var(--font-body); font-weight: 800; }
+.logo-mark { border-radius: 50%; background: var(--brand); }
+.eyebrow { color: var(--brand); }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+
+/* Nota */
+.receipt {
+  position: relative; background: var(--paper); color: var(--ink); font-family: var(--font-mono);
+  padding: 26px 22px 34px; box-shadow: 0 18px 40px -18px rgba(68, 40, 20, .45);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 97% 100%, 94% calc(100% - 8px), 91% 100%, 88% calc(100% - 8px), 85% 100%, 82% calc(100% - 8px), 79% 100%, 76% calc(100% - 8px), 73% 100%, 70% calc(100% - 8px), 67% 100%, 64% calc(100% - 8px), 61% 100%, 58% calc(100% - 8px), 55% 100%, 52% calc(100% - 8px), 49% 100%, 46% calc(100% - 8px), 43% 100%, 40% calc(100% - 8px), 37% 100%, 34% calc(100% - 8px), 31% 100%, 28% calc(100% - 8px), 25% 100%, 22% calc(100% - 8px), 19% 100%, 16% calc(100% - 8px), 13% 100%, 10% calc(100% - 8px), 7% 100%, 4% calc(100% - 8px), 1% 100%, 0 calc(100% - 8px));
+}
+.receipt .r-head { text-align: center; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.receipt .r-sub { text-align: center; font-size: .8rem; color: var(--muted); }
+.receipt hr, .rule { border: 0; border-top: 1.5px dashed #cbbfae; margin: 12px 0; }
+.receipt .r-row { display: flex; align-items: baseline; gap: 8px; font-size: .92rem; }
+.receipt .r-row .lead-dots { flex: 1; border-bottom: 1.5px dotted #cbbfae; transform: translateY(-4px); min-width: 12px; }
+.receipt .r-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; }
+.stamp { position: absolute; right: 18px; top: 56px; transform: rotate(-12deg); border: 2.5px solid var(--brand); color: var(--brand); padding: 3px 10px; font-family: var(--font-mono); font-weight: 700; letter-spacing: .12em; font-size: .8rem; border-radius: 4px; opacity: .85; }
+.barcode { height: 34px; margin: 16px auto 4px; width: 80%; opacity: .75; background-image: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px); }
+
+/* ---------- Landing ---------- */
+.hero { padding: 40px 0 56px; background:
+  radial-gradient(900px 420px at 85% 10%, #ffe4c7 0%, transparent 60%),
+  radial-gradient(600px 300px at 0% 100%, #fef3c7 0%, transparent 60%), var(--bg); }
+.hero-grid { display: grid; gap: 36px; align-items: center; }
+.hero h1 em { font-style: italic; color: var(--brand); }
+.hero .lead { max-width: 560px; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; color: var(--muted); font-size: .92rem; }
+.hero-proof span { display: inline-flex; gap: 6px; align-items: center; }
+.hero-proof .ico { color: var(--accent); width: 18px; height: 18px; }
+.hero-visual { position: relative; max-width: 420px; width: 100%; margin: 0 auto; }
+.hero-visual .receipt { transform: rotate(-1.5deg); }
+.hero-visual .chat-pop { position: absolute; left: -14px; bottom: -18px; background: #dcf8c6; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: .85rem; box-shadow: var(--shadow); max-width: 220px; font-family: var(--font-body); }
+/* PC: berdampingan, nota lebih besar */
+@media (min-width: 1180px) {
+  .hero { padding: 72px 0 96px; }
+  .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 64px; }
+  .hero-visual { max-width: 440px; }
+}
+/* iPad: berdampingan lebih rapat, judul sedikit lebih kecil */
+@media (min-width: 768px) and (max-width: 1179px) {
+  .hero { padding: 56px 0 72px; }
+  .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 32px; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-visual .chat-pop { left: -6px; }
+}
+/* HP: bertumpuk, nota di bawah tombol */
+@media (max-width: 767px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero .btn-row .btn { flex: 1 1 100%; }
+  .hero-visual { max-width: 340px; }
+  .hero-visual .chat-pop { display: none; }
+}
+
+.pain { display: grid; gap: 14px; }
+@media (min-width: 768px) { .pain { grid-template-columns: repeat(3, 1fr); } }
+.pain .card { border-left: 4px solid var(--brand); box-shadow: none; }
+.pain .ico { color: var(--brand); width: 26px; height: 26px; margin-bottom: 8px; }
+
+.flow { display: grid; gap: 16px; counter-reset: f; }
+.flow li { list-style: none; counter-increment: f; position: relative; padding: 22px 20px 20px 74px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.flow li::before { content: counter(f, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--brand); line-height: 1; }
+.flow li h3 { margin: 0 0 4px; }
+.flow li p { margin: 0; color: var(--muted); }
+@media (min-width: 1180px) { .flow { grid-template-columns: repeat(3, 1fr); } .flow li { padding: 70px 22px 22px; } .flow li::before { top: 22px; } }
+
+/* Bento fitur: PC 4 kolom, iPad 2 kolom, HP 1 kolom */
+.bento { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.bento .card { box-shadow: none; }
+.bento .card .ico { color: var(--brand); width: 26px; height: 26px; }
+.bento .card h3 { margin: 10px 0 6px; }
+.bento .card p { margin: 0; color: var(--muted); }
+.bento .wide { background: var(--ink); color: #fff; border-color: var(--ink); }
+.bento .wide p { color: #e7e5e4; }
+.bento .wide .ico { color: #fdba74; }
+@media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } .bento .wide { grid-column: span 2; } }
+@media (min-width: 1180px) { .bento { grid-template-columns: repeat(4, 1fr); gap: 18px; } .bento .wide { grid-column: span 2; } }
+
+/* Harga bergaya nota */
+.price-receipts { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 768px) { .price-receipts { grid-template-columns: repeat(2, 1fr); } .price-receipts > :last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; width: 100%; } }
+@media (min-width: 1180px) { .price-receipts { grid-template-columns: repeat(3, 1fr); } .price-receipts > :last-child { grid-column: auto; max-width: none; }
+  .price-receipts > :nth-child(1) { transform: rotate(-1deg); } .price-receipts > :nth-child(2) { transform: translateY(-10px); } .price-receipts > :nth-child(3) { transform: rotate(1deg); } }
+.price-receipts .receipt .btn { width: 100%; font-family: var(--font-body); margin-top: 6px; }
+.price-receipts .r-price { font-size: 1.8rem; font-weight: 700; text-align: center; margin: 6px 0 0; }
+.price-receipts .r-price small { font-size: .85rem; color: var(--muted); }
+
+.cta-band { background: var(--ink); color: #fff; border-radius: 24px; padding: 40px 24px; text-align: center; }
+.cta-band h2 { color: #fff; }
+.cta-band p { color: #d6d3d1; }
+@media (min-width: 768px) { .cta-band { padding: 56px; } }
+
+/* ---------- Aplikasi ---------- */
+body.app { background: var(--bg-alt); }
+.side-brand .logo-mark { width: 34px; height: 34px; }
+.batch-hero { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 20px; display: grid; gap: 16px; }
+.batch-hero .muted { color: #d6d3d1; }
+.batch-hero .bar { background: #44403c; border-color: #57534e; }
+.batch-hero .bar > span { background: #fdba74; }
+.batch-hero .count { font-family: var(--font-head); font-size: 2rem; font-weight: 800; line-height: 1; }
+@media (min-width: 1180px) { .batch-hero { grid-template-columns: 1.3fr 1fr; align-items: center; padding: 26px 28px; } }
+.menu-bar { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 10px; align-items: center; font-size: .92rem; }
+.menu-bar .bar { height: 12px; }
+.pay-pill { font-family: var(--font-mono); font-weight: 700; }
+.order-card { display: grid; gap: 8px; }
+.order-card .oc-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.order-card .oc-items { font-size: .9rem; color: var(--muted); }
+.order-card .oc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.orders { display: grid; gap: 12px; }
+@media (min-width: 768px) and (max-width: 1179px) { .orders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .orders { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prod-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px dashed var(--line); }
+.prod-row:last-child { border-bottom: 0; }
+.prod-row .qty-big { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; min-width: 56px; text-align: right; color: var(--brand); }
+.prod-row.done .grow { text-decoration: line-through; color: var(--muted); }
+.area-block h4 { margin: 0 0 8px; display: flex; justify-content: space-between; }
+.setup { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+@media (min-width: 768px) { .setup { padding: 48px 32px 80px; } }
+
+/* ---------- Form pelanggan ---------- */
+.order-page { max-width: 1080px; margin: 0 auto; padding: 16px 16px 120px; }
+.order-layout { display: grid; gap: 20px; }
+.menu-item { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.menu-item.on { border-color: var(--brand); background: #fff8f1; }
+.menu-item .mi-name { font-weight: 800; }
+.menu-item .mi-price { color: var(--brand-ink); font-weight: 700; }
+.sum-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 -8px 24px rgba(68, 40, 20, .1); }
+.sum-bar .total { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; }
+@media (min-width: 768px) {
+  .order-page { padding: 32px 32px 80px; }
+  .order-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .order-side { position: sticky; top: 24px; }
+  .sum-bar { display: none; }
+}
+@media (min-width: 1180px) { .order-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (min-width: 768px) and (max-width: 1179px) { .menu-list { display: grid; gap: 10px; } }
+@media (max-width: 767px) { .menu-list { display: grid; gap: 10px; } .order-side .receipt .btn { display: none; } }
+
+.price-receipts .stamp { top: 14px; right: 12px; }
+.filters { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 16px; padding: 14px; }
+.filters .seg { justify-self: start; }
+@media (min-width: 768px) { .filters { grid-template-columns: 1fr 1.4fr; } .filters .seg { grid-column: 1 / -1; } }
+@media (min-width: 1180px) { .filters { grid-template-columns: 1fr 1.4fr auto; } .filters .seg { grid-column: auto; align-self: center; } }

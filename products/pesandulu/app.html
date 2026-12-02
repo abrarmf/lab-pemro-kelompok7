@@ -2,34 +2,44 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PesanDulu: Dasbor Penjual</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c2410c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Karla:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="app-shell">
-  <nav class="nav">
-    <div class="container">
-      <a class="logo" href="./"><span class="logo-mark">P</span><span id="toko-name">PesanDulu</span></a>
-      <div class="nav-links"><button class="btn btn-soft btn-sm" data-cta="app-help" data-wa="Halo PesanDulu, saya butuh bantuan memakai aplikasinya: ...">Bantuan</button></div>
-    </div>
-  </nav>
-  <main class="app-main">
-    <div class="container">
-      <div class="demo-banner">Data pesanan tersimpan di browser perangkat ini. Unduh rekap secara berkala.</div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="toko">1. Toko & menu</button>
-        <button class="tab" data-tab="link">2. Link pesanan</button>
-        <button class="tab" data-tab="pesanan">3. Pesanan</button>
-        <button class="tab" data-tab="rekap">4. Rekap</button>
+<body class="app">
+  <!-- Pengaturan awal (tampil bila toko belum dibuat) -->
+  <div id="setup" class="setup hidden"></div>
+
+  <div id="shell" class="shell hidden">
+    <aside class="side" aria-label="Navigasi utama">
+      <a class="side-brand" href="./"><span class="logo-mark" data-icon="utensils"></span><span class="brand-name">PesanDulu</span></a>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="ringkasan" data-icon="home"><span>Ringkasan</span></button>
+        <button class="nav-item" data-view="pesanan" data-icon="receipt"><span>Pesanan</span><b class="dot hidden" id="dot-pesanan"></b></button>
+        <button class="nav-item" data-view="batch" data-icon="calendar"><span>Batch PO</span></button>
+        <button class="nav-item" data-view="produksi" data-icon="clipboard"><span>Produksi</span></button>
+        <button class="nav-item nav-extra" data-view="menu" data-icon="utensils"><span>Menu</span></button>
+        <button class="nav-item nav-extra" data-view="pelanggan" data-icon="users"><span>Pelanggan</span></button>
+        <button class="nav-item" data-view="toko" data-icon="store"><span>Toko</span></button>
+      </nav>
+      <div class="side-foot" id="plan-card"></div>
+    </aside>
+    <header class="topbar">
+      <div><h1 id="title">Ringkasan</h1><div class="sub" id="store-name"></div></div>
+      <div class="btn-row">
+        <button class="btn btn-soft btn-sm" id="btn-import" data-icon="download"><span class="hide-m">Impor dari chat</span><span class="sr-only">Impor pesanan dari chat</span></button>
+        <button class="btn btn-primary btn-sm" id="btn-add" data-icon="plus"><span class="hide-m">Pesanan</span><span class="sr-only">Tambah pesanan</span></button>
       </div>
-      <div id="panel"></div>
-    </div>
-  </main>
+    </header>
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+
   <script src="config.js"></script>
   <script src="../_shared/kit.js"></script>
   <script src="app.js"></script>

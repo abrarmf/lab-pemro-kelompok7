@@ -2,36 +2,42 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tampilin: Ruang Kerja</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tampilin: Rencana Digital Usaha</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#db2777">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="app-shell">
-  <nav class="nav">
-    <div class="container">
-      <a class="logo" href="./"><span class="logo-mark">T</span>Tampilin</a>
-      <div class="nav-links"><button class="btn btn-soft btn-sm" data-cta="app-dibantu" data-wa="Halo Tampilin, saya sudah mencoba alatnya dan ingin dibantu tim. Nama usaha: ...">Minta dibantu tim</button></div>
-    </div>
-  </nav>
+<body class="app">
+  <div id="onb" class="onb hidden"></div>
 
-  <main class="app-main">
-    <div class="container">
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="usaha">1. Data usaha</button>
-        <button class="tab" data-tab="skor">2. Skor digital</button>
-        <button class="tab" data-tab="teks">3. Teks profil</button>
-        <button class="tab" data-tab="kalender">4. Kalender konten</button>
-        <button class="tab" data-tab="link">5. Halaman link</button>
-        <button class="tab" data-tab="pantau">6. Pantau</button>
+  <div id="shell" class="shell hidden">
+    <aside class="side" aria-label="Navigasi utama">
+      <a class="side-brand" href="./"><span class="logo-mark" data-icon="sparkle"></span><span class="brand-name">Tampilin</span></a>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="rencana" data-icon="target"><span>Rencana</span></button>
+        <button class="nav-item" data-view="konten" data-icon="calendar"><span>Konten</span></button>
+        <button class="nav-item" data-view="ulasan" data-icon="star"><span>Ulasan</span></button>
+        <button class="nav-item" data-view="link" data-icon="link"><span>Halaman link</span></button>
+        <button class="nav-item" data-view="pantau" data-icon="trend"><span>Pantau</span></button>
+        <button class="nav-item nav-extra" data-view="profil" data-icon="store"><span>Profil usaha</span></button>
+        <button class="nav-item nav-extra" data-view="paket" data-icon="crown"><span>Dibantu tim</span></button>
+      </nav>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+    <header class="topbar">
+      <div><h1 id="title">Rencana</h1><div class="sub" id="sub"></div></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm hide-d" data-view="profil" data-icon="store"><span class="sr-only">Profil usaha</span></button>
+        <button class="btn btn-soft btn-sm hide-d" data-view="paket" data-icon="crown"><span class="hide-m">Dibantu tim</span><span class="sr-only">Dibantu tim</span></button>
       </div>
-      <div id="panel"></div>
-    </div>
-  </main>
+    </header>
+    <main class="main" id="view"></main>
+  </div>
 
   <script src="config.js"></script>
   <script src="../_shared/kit.js"></script>

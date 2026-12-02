@@ -2,14 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Responin: Bank Responden Skripsi</title>
-  <meta name="description" content="Isi survei teman, kumpulkan poin, lalu sebar kuesioner skripsimu ke responden yang sesuai kriteria usia, domisili, jurusan, dan profesi.">
-  <meta property="og:title" content="Responin: Bank Responden Skripsi">
-  <meta property="og:description" content="Responden skripsi sesuai kriteria, tanpa menunggu berminggu-minggu.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Responin: Bank Responden Skripsi Sesuai Kriteria</title>
+  <meta name="description" content="Dapatkan responden skripsi yang sesuai kriteria tanpa menyebar link ke banyak grup. Isi survei teman untuk poin, atau pakai paket mulai Rp25.000.">
+  <meta property="og:title" content="Responin: responden skripsi sesuai kriteria">
+  <meta property="og:description" content="Tukar poin atau pakai paket. Filter usia, domisili, status, dan bidang studi.">
+  <meta name="theme-color" content="#1e3a5f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,10 +19,11 @@
     <div class="container">
       <a class="logo" href="./"><span class="logo-mark">R</span>Responin</a>
       <div class="nav-links">
-        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#cara">Cara kerja</a>
         <a href="#harga">Harga</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="app.html">Mulai gratis</a>
+        <a class="nav-pc" href="#hitung">Kalkulator</a>
+        <a class="nav-pc" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="app.html" data-track="nav">Masuk</a>
       </div>
     </div>
   </nav>
@@ -29,153 +31,108 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Bank responden khusus mahasiswa</span>
-        <h1>Responden skripsi sesuai kriteria, tanpa menunggu berminggu-minggu.</h1>
-        <p class="lead">Isi survei mahasiswa lain untuk mengumpulkan poin, lalu pakai poinmu untuk menyebar kuesioner ke responden yang lolos filter usia, domisili, jurusan, dan profesi.</p>
+        <span class="eyebrow">Bank responden untuk mahasiswa tingkat akhir</span>
+        <h1>Responden skripsi yang <em>sesuai kriteria</em>, bukan sekadar banyak.</h1>
+        <p class="lead">Pasang kuesioner dengan filter usia, domisili, status, dan bidang studi. Bayar dengan poin dari mengisi survei teman, atau pakai paket mulai <b data-paket-min>Rp25.000</b>.</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="app.html" data-cta="hero">Mulai gratis</a>
-          <a class="btn btn-ghost btn-lg" href="#harga">Lihat paket</a>
+          <a class="btn btn-primary btn-lg" href="app.html#pasang" data-track="hero-pasang">Pasang survei</a>
+          <a class="btn btn-ghost btn-lg" href="app.html#survei" data-track="hero-isi">Isi survei, dapat poin</a>
         </div>
-        <p class="hero-note">Pengguna baru langsung dapat 5 poin. Tidak perlu kartu kredit.</p>
+        <p class="small muted" style="margin-top:14px">Pengguna baru langsung mendapat <b data-poin-awal>5</b> poin.</p>
       </div>
-      <div class="mock-survey" aria-hidden="true">
-        <div class="card">
-          <div class="row-item">
-            <span class="badge">Survei aktif</span>
-            <span class="small muted">Estimasi 7 menit</span>
-          </div>
-          <h3 style="margin-top:12px">Pengaruh Social Commerce terhadap Minat Beli Gen Z</h3>
-          <div class="chips" style="margin:10px 0 16px">
-            <span class="chip">Usia 18–25</span><span class="chip">Semarang</span><span class="chip">Mahasiswa</span><span class="chip">Pernah belanja di TikTok Shop</span>
-          </div>
-          <div class="row-item small"><b>64 dari 100 responden</b><span class="muted">sisa 2 hari</span></div>
-          <div class="progress" style="margin-top:8px"><i style="width:64%"></i></div>
-        </div>
-        <div class="card float">
-          <div class="small muted">Saldo poinmu</div>
-          <div style="font-size:1.8rem;font-weight:800">128 poin</div>
-          <div class="small" style="color:var(--ok);font-weight:700">+2 poin dari survei terakhir</div>
-        </div>
-      </div>
+      <figure class="spec crop" style="margin:0">
+        <div class="spec-head"><span class="fig">Tabel 1. Kendala mencari responden</span><span class="fig">n = mahasiswa</span></div>
+        <div class="spec-row"><div class="v">70%</div><div class="d">merasa sulit mendapatkan responden</div></div>
+        <div class="spec-row"><div class="v">55%</div><div class="d">mendapat responden yang tidak sesuai kriteria</div></div>
+        <div class="spec-row"><div class="v">71%</div><div class="d">mengeluarkan dana, rata-rata Rp531 ribu</div></div>
+        <div class="spec-row"><div class="v">69%</div><div class="d">butuh 1 minggu sampai 1 bulan</div></div>
+        <figcaption class="small muted" style="padding:10px 16px;border-top:1px solid var(--line)">Sumber: riset JakPat terhadap mahasiswa Indonesia, Januari 2025 (dilaporkan GoodStats dan IndoTelko).</figcaption>
+      </figure>
     </div>
   </header>
 
-  <section class="section alt">
+  <section class="section" id="cara">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Masalahnya nyata</span>
-        <h2>Mencari responden adalah bagian skripsi yang paling melelahkan</h2>
-      </div>
-      <div class="grid grid-4">
-        <div class="stat"><b>70%</b>mahasiswa sulit mendapat responden yang sesuai</div>
-        <div class="stat"><b>55%</b>terkendala responden yang tidak sesuai kriteria</div>
-        <div class="stat"><b>Rp531rb</b>rata-rata biaya yang dikeluarkan untuk survei</div>
-        <div class="stat"><b>69%</b>butuh satu minggu sampai satu bulan untuk mengumpulkan responden</div>
-      </div>
-      <p class="source-note">Sumber: riset JakPat terhadap mahasiswa Indonesia, Januari 2025 (dilaporkan GoodStats dan IndoTelko).</p>
-    </div>
-  </section>
-
-  <section class="section" id="cara-kerja">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Cara kerja</span>
-        <h2>Tukar bantuan, bukan tukar link di grup</h2>
-        <p class="muted">Menyebar tautan ke grup WhatsApp atau akun menfess bergantung pada lingkaran pertemanan dan tidak bisa menyaring responden. Responin mempertemukan kuesionermu dengan orang yang memang sesuai.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <h3>Lengkapi profil responden</h3>
-          <p class="muted">Isi usia, domisili, jurusan, dan profesi. Kamu hanya akan melihat survei yang kriterianya cocok denganmu.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <h3>Isi survei, kumpulkan poin</h3>
-          <p class="muted">Setiap survei yang selesai memberi 1 sampai 3 poin sesuai durasinya. Kode penyelesaian di akhir kuesioner memastikan survei benar-benar diisi.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <h3>Sebar kuesionermu</h3>
-          <p class="muted">Tentukan kriteria dan jumlah responden. Poinmu dipakai sebagai imbalan bagi pengisi, dan progresnya bisa dipantau langsung.</p>
-        </div>
+      <div class="section-head"><span class="eyebrow">Cara kerja</span><h2>Dua jalur, satu bank responden</h2><p class="muted">Setiap mahasiswa bisa menjadi peneliti sekaligus responden. Semakin banyak yang mengisi, semakin cepat semua skripsi selesai.</p></div>
+      <div class="lanes crop">
+        <div class="lane"><div class="fig" style="margin-bottom:6px">Jalur A</div><h3 style="font-family:var(--font-head);font-size:1.6rem;font-weight:600">Sebagai peneliti</h3>
+          <ol><li><div><b>Tempel link kuesioner</b><span>Google Form, Microsoft Forms, atau Typeform.</span></div></li>
+          <li><div><b>Atur kriteria responden</b><span>Usia, jenis kelamin, provinsi, status, dan rumpun ilmu.</span></div></li>
+          <li><div><b>Bayar dengan poin atau paket</b><span>Harga dihitung transparan sebelum kamu mengirim.</span></div></li></ol></div>
+        <div class="lane"><div class="fig" style="margin-bottom:6px">Jalur B</div><h3 style="font-family:var(--font-head);font-size:1.6rem;font-weight:600">Sebagai responden</h3>
+          <ol><li><div><b>Lengkapi profil sekali</b><span>Hanya survei yang cocok denganmu yang muncul.</span></div></li>
+          <li><div><b>Isi dengan sungguh-sungguh</b><span>Ada pertanyaan penguji perhatian untuk menjaga kualitas data.</span></div></li>
+          <li><div><b>Kumpulkan poin</b><span>1–3 poin per survei, sesuai durasi. Naik level untuk bonus.</span></div></li></ol></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="harga">
+  <section class="section alt" id="harga" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Harga</span>
-        <h2>Gratis lewat poin, atau bayar kalau dikejar tenggat</h2>
-      </div>
-      <div class="grid grid-2" style="max-width:820px;margin:0 auto">
-        <div class="card price-card">
-          <h3>Tukar Poin</h3>
-          <div class="price">Gratis</div>
-          <p class="muted">Untuk mahasiswa yang punya waktu membantu sesama.</p>
-          <ul class="check-list">
-            <li>5 poin awal untuk pengguna baru</li>
-            <li>Filter usia, domisili, jurusan, dan profesi</li>
-            <li>Kode penyelesaian untuk mencegah pengisian asal</li>
-            <li>Pantau progres responden</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="app.html">Mulai gratis</a>
-        </div>
-        <div class="card price-card featured">
-          <span class="badge" style="align-self:flex-start">Paling cepat</span>
-          <h3 style="margin-top:10px">Paket Cepat</h3>
-          <div class="price"><span data-price></span> <span>/ survei</span></div>
-          <p class="muted">Untuk yang butuh responden cepat atau berkriteria spesifik.</p>
-          <ul class="check-list">
-            <li>Sekitar <span data-resp></span> responden sesuai kriteria</li>
-            <li>Tanpa harus mengisi survei orang lain</li>
-            <li>Disebar ke panel responden Responin</li>
-            <li>Laporan progres lewat WhatsApp</li>
-          </ul>
-          <button class="btn btn-primary btn-block" data-event="InitiateCheckout" data-cta="harga-paket" data-wa="Halo Responin, saya mau pesan Paket Cepat untuk survei skripsi saya. Judul penelitian: ... Kriteria responden: ...">Pesan lewat WhatsApp</button>
-        </div>
-      </div>
-      <p class="center small muted" style="margin-top:18px">Butuh lebih dari 100 responden atau kriteria yang sangat khusus? <a href="#" data-cta="harga-custom" data-wa="Halo Responin, saya butuh responden dengan kriteria khusus. Kebutuhan saya: ...">Konsultasikan dulu</a>.</p>
+      <div class="section-head"><span class="eyebrow">Paket</span><h2>Harga per responden yang jelas</h2><p class="muted">Mulai <b data-per>Rp500</b> per responden. Jalur poin tetap gratis.</p></div>
+      <div class="tiers crop" id="tiers"></div>
     </div>
   </section>
 
-  <section class="section" id="faq">
-    <div class="container" style="max-width:760px">
-      <div class="section-head"><h2>Pertanyaan yang sering muncul</h2></div>
+  <section class="section" id="hitung">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Kalkulator</span><h2>Hitung biaya surveimu</h2></div>
+      <div class="calc">
+        <form class="card" id="calc-form" novalidate>
+          <div class="field"><label for="c-target">Jumlah responden</label><div class="input-group"><input id="c-target" data-type="int" min="10" max="1000" value="100"><span class="addon">orang</span></div><span class="hint">10 sampai 1.000 responden.</span></div>
+          <fieldset style="border:0;padding:0;margin:0 0 16px"><legend class="label" style="font-weight:700;margin-bottom:8px">Kriteria yang dipersempit</legend>
+            <div class="choice-grid"><label class="choice"><input type="checkbox" class="c-f"> Jenis kelamin</label><label class="choice"><input type="checkbox" class="c-f"> Provinsi</label><label class="choice"><input type="checkbox" class="c-f"> Status / pekerjaan</label><label class="choice"><input type="checkbox" class="c-f"> Rumpun ilmu</label></div>
+            <span class="hint">Biaya filter dihitung untuk maksimal 3 kategori.</span></fieldset>
+          <label class="choice"><input type="checkbox" id="c-kilat"> Butuh dalam 3 hari (kilat)</label>
+        </form>
+        <div class="blueprint calc-out crop" id="calc-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang sering muncul</h2></div>
       <div class="faq">
-        <details><summary>Bagaimana kalau ada responden yang mengisi asal-asalan?</summary><p>Setiap kuesioner wajib menampilkan kode penyelesaian di halaman terakhir. Poin baru diberikan setelah kode yang benar dimasukkan.</p></details>
-        <details><summary>Kuesioner apa yang bisa disebar?</summary><p>Tautan Google Form, Microsoft Forms, Typeform, atau platform survei lain yang bisa dibuka lewat browser.</p></details>
-        <details><summary>Berapa poin yang dibutuhkan?</summary><p>Satu responden butuh poin sebesar imbalan per survei, yaitu 1 poin untuk survei sampai 5 menit, 2 poin sampai 10 menit, dan 3 poin untuk yang lebih lama. Misalnya, 50 responden untuk survei 7 menit butuh 100 poin.</p></details>
-        <details><summary>Apakah data profil saya aman?</summary><p>Profil hanya dipakai untuk mencocokkan survei. Pemilik survei tidak melihat nama atau nomor HP-mu.</p></details>
-        <details><summary>Apakah bisa dipakai untuk penelitian kualitatif atau wawancara?</summary><p>Bisa, dengan Paket Cepat. Tulis kebutuhanmu lewat WhatsApp dan tim akan mencarikan narasumber yang sesuai.</p></details>
+        <details><summary>Bagaimana kualitas responden dijaga?</summary><div>Survei hanya ditampilkan ke profil yang cocok dengan kriteria. Setiap pengisian juga memuat pertanyaan penguji perhatian, dan poin baru diberikan setelah kode penyelesaian dimasukkan.</div></details>
+        <details><summary>Apakah ada jaminan target responden tercapai?</summary><div>Pada masa uji coba, survei berbayar disebarkan tim ke jaringan responden yang sesuai dan perkembangannya dilaporkan lewat WhatsApp. Bila target tidak tercapai sampai tenggat, kekurangannya dikonsultasikan bersama tim.</div></details>
+        <details><summary>Berapa poin yang didapat dari satu survei?</summary><div>1 poin untuk survei sampai 5 menit, 2 poin sampai 10 menit, dan 3 poin untuk yang lebih lama. Responden level Emas mendapat bonus 1 poin per survei.</div></details>
+        <details><summary>Bagaimana cara membayar paket?</summary><div>Setelah mengisi detail survei, kamu akan diarahkan ke WhatsApp tim untuk konfirmasi dan pembayaran lewat transfer atau e-wallet.</div></details>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta-band">
-        <h2>Skripsimu tidak perlu tertahan di bab responden</h2>
-        <p>Mulai dengan 5 poin gratis hari ini.</p>
-        <a class="btn btn-primary btn-lg" href="app.html" data-cta="footer">Mulai gratis</a>
-      </div>
-    </div>
+  <section class="section">
+    <div class="container"><div class="blueprint cta-band crop"><h2>Skripsi selesai lebih cepat dimulai dari responden yang tepat</h2><p>Pasang survei pertama atau kumpulkan poin hari ini.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-accent btn-lg" href="app.html#pasang" data-track="footer">Pasang survei</a><a class="btn btn-lg" style="background:#fff;color:var(--brand)" href="app.html#survei">Isi survei</a></div></div></div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© <span data-year></span> Responin, produk Kelompok 7 Lab Pemrograman, Bisnis Digital Undip.</span>
-      <a href="../../">Produk lain dari Kelompok 7</a>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="container"><span>© <span data-year></span> Responin · Kelompok 7 Lab Pemrograman</span><a href="../../">Produk lainnya</a></div></footer>
   <script src="config.js"></script>
   <script src="../_shared/kit.js"></script>
+  <script src="pricing.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      Kit.$$("[data-price]").forEach(function (el) { el.textContent = Kit.rp(CONFIG.paketCepat.harga); });
-      Kit.$$("[data-resp]").forEach(function (el) { el.textContent = CONFIG.paketCepat.responden; });
+      var C = window.CONFIG || {}, P = C.paket || [];
+      Kit.$$("[data-poin-awal]").forEach(function (e) { e.textContent = C.poinAwal || 5; });
+      Kit.$$("[data-per]").forEach(function (e) { e.textContent = Kit.rp(C.hargaPerResponden || 500); });
+      var min = P.length ? RHarga.hitung({ target: P[0].responden }).total : 25000;
+      Kit.$$("[data-paket-min]").forEach(function (e) { e.textContent = Kit.rp(min); });
+      Kit.$("#tiers").innerHTML = P.map(function (p, i) {
+        var h = RHarga.hitung({ target: p.responden });
+        return '<div class="tier' + (i === 1 ? " featured" : "") + '"><span class="fig">Paket ' + String(i + 1).padStart(2, "0") + '</span><h3 style="margin:0">' + Kit.esc(p.nama) + '</h3><div class="price">' + Kit.rp(h.total) + '</div><div class="muted small">' + p.responden + " responden · " + Kit.rp(Math.round(h.total / p.responden)) + "/responden" + (h.diskonPct ? " · hemat " + h.diskonPct + "%" : "") + '</div>' +
+          '<ul class="check-list" style="margin:8px 0 16px"><li>' + Kit.icon("check") + "Filter usia tanpa biaya tambahan</li><li>" + Kit.icon("check") + "Laporan perkembangan via WhatsApp</li><li>" + Kit.icon("check") + "Pertanyaan penguji perhatian</li></ul>" +
+          '<a class="btn ' + (i === 1 ? "btn-accent" : "btn-primary") + '" href="app.html#pasang" data-track="tier-' + i + '">Pilih ' + Kit.esc(p.nama) + "</a></div>";
+      }).join("");
+      var f = Kit.$("#calc-form"); Kit.prepFields(f);
+      function calc() {
+        var t = Kit.val(Kit.$("#c-target")); var err = Kit.check(Kit.$("#c-target")); Kit.showError(Kit.$("#c-target"), err);
+        var h = RHarga.hitung({ target: err ? 0 : t, filters: Kit.$$(".c-f:checked").length, kilat: Kit.$("#c-kilat").checked });
+        Kit.$("#calc-out").innerHTML = '<div class="fig" style="color:#cbd5e1">Perkiraan biaya</div><div class="total">' + (err ? "—" : Kit.rp(h.total)) + '</div>' +
+          '<div style="margin-top:14px"><div class="line"><span>' + Kit.num(h.target) + " × " + Kit.rp(h.per) + '</span><span>' + Kit.rp(h.dasar) + '</span></div><div class="line"><span>Filter (' + h.filters + ' kategori)</span><span>' + Kit.rp(h.filter) + '</span></div><div class="line"><span>Kilat</span><span>' + Kit.rp(h.kilat) + '</span></div><div class="line"><span>Diskon ' + h.diskonPct + '%</span><span>−' + Kit.rp(h.diskon) + "</span></div></div>" +
+          '<a class="btn btn-accent btn-block" style="margin-top:18px" href="app.html#pasang">Pasang survei ini</a>';
+      }
+      f.addEventListener("input", calc); f.addEventListener("change", calc); calc();
+      Kit.$$("[data-track]").forEach(function (a) { a.addEventListener("click", function () { Kit.track("ClickCTA", { cta: a.dataset.track }); }); });
     });
   </script>
 </body>

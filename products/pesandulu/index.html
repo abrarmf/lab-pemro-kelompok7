@@ -2,26 +2,28 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PesanDulu: Aplikasi Pre-Order untuk Katering dan PO</title>
-  <meta name="description" content="Pelanggan mengisi pesanan sendiri lewat link, pesanan masuk WhatsApp dengan rapi, dan rekap per tanggal kirim dibuat otomatis.">
-  <meta property="og:title" content="PesanDulu: Aplikasi Pre-Order">
-  <meta property="og:description" content="Buka PO tanpa salah catat.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PesanDulu: Kelola PO Katering dan Pre-order</title>
+  <meta name="description" content="Buka batch PO, bagikan satu link pesanan, lalu rekap produksi, pembayaran DP, dan pengiriman tersusun otomatis.">
+  <meta property="og:title" content="PesanDulu: PO katering tanpa rekap manual">
+  <meta property="og:description" content="Link pesanan, kuota, DP, rekap produksi, dan pengiriman per area dalam satu dasbor.">
+  <meta name="theme-color" content="#c2410c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Karla:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav class="nav">
     <div class="container">
-      <a class="logo" href="./"><span class="logo-mark">P</span>PesanDulu</a>
+      <a class="logo" href="./"><span class="logo-mark" data-icon="utensils"></span>PesanDulu</a>
       <div class="nav-links">
-        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#cara">Cara kerja</a>
+        <a href="#fitur">Fitur</a>
         <a href="#harga">Harga</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="app.html">Buat link PO</a>
+        <a class="nav-pc" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="app.html" data-cta-track="nav">Buka dasbor</a>
       </div>
     </div>
   </nav>
@@ -29,96 +31,126 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Untuk katering dan penjual pre-order</span>
-        <h1>Buka PO tanpa salah catat.</h1>
-        <p class="lead">Pelanggan mengisi pesanan sendiri lewat satu link. Pesanan masuk ke WhatsApp-mu dengan format rapi, lalu rekap jumlah per menu dan status bayar per tanggal kirim tersusun otomatis.</p>
+        <span class="eyebrow">Untuk katering rumahan, kue, dan PO makanan</span>
+        <h1>PO ramai, <em>rekapnya</em> tetap rapi.</h1>
+        <p class="lead">Buka batch pre-order dengan kuota dan tanggal kirim, bagikan satu link, lalu biarkan PesanDulu menyusun daftar masak, tagihan DP, dan rute antar per area.</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="app.html" data-cta="hero">Buat link PO gratis</a>
-          <a class="btn btn-ghost btn-lg" href="#cara-kerja">Lihat cara kerja</a>
+          <a class="btn btn-primary btn-lg" href="app.html" data-cta-track="hero">Buka PO pertama, gratis</a>
+          <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara kerjanya</a>
         </div>
-        <p class="hero-note">Tanpa daftar akun. Pelanggan tidak perlu memasang aplikasi.</p>
+        <div class="hero-proof">
+          <span data-icon="check">Pelanggan tidak perlu daftar</span>
+          <span data-icon="check">Pesanan masuk lewat WhatsApp</span>
+          <span data-icon="check">Tanpa rumus spreadsheet</span>
+        </div>
       </div>
-      <div class="chat-mock" aria-hidden="true">
-        <div class="bubble me"><b>Pesanan PO Kue Lebaran</b><br>2x Nastar 500 g, 1x Kastengel 500 g<br>Total Rp285.000<br>Kirim: Sabtu, 14 Maret<br><code>Kode: PD1.eyJ2IjoxLCJuIjoiUmF0aWgiLC…</code></div>
-        <div class="bubble">Siap kak, pesanan sudah tercatat. Transfer ke BCA 123… ya 🙏</div>
-        <div class="card" style="padding:14px">
-          <div class="small muted">Rekap kirim Sabtu, 14 Maret</div>
-          <div class="row-item"><span>Nastar 500 g</span><b>38 toples</b></div>
-          <div class="row-item"><span>Kastengel 500 g</span><b>21 toples</b></div>
-          <div class="row-item small"><span class="muted">Belum bayar</span><span class="badge bad">4 pesanan</span></div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="receipt">
+          <div class="r-head">Rekap Produksi</div>
+          <div class="r-sub">Batch Jumat · kirim 12.00</div>
+          <hr>
+          <div class="r-row"><span>Nasi bakar ayam</span><span class="lead-dots"></span><b>42</b></div>
+          <div class="r-row"><span>Risol mayo</span><span class="lead-dots"></span><b>120</b></div>
+          <div class="r-row"><span>Es teh jumbo</span><span class="lead-dots"></span><b>35</b></div>
+          <hr>
+          <div class="r-row"><span>Lunas</span><span class="lead-dots"></span><span>18 pesanan</span></div>
+          <div class="r-row"><span>Baru DP</span><span class="lead-dots"></span><span>6 pesanan</span></div>
+          <div class="r-row"><span>Kuota terpakai</span><span class="lead-dots"></span><span>197/220</span></div>
+          <hr>
+          <div class="r-total"><span>OMZET</span><span>Rp3.140.000</span></div>
+          <div class="barcode"></div>
+          <div class="r-sub">contoh tampilan</div>
+          <span class="stamp">PO DITUTUP</span>
         </div>
+        <div class="chat-pop">Kak, saya pesan 5 risol + 2 nasi bakar ya, antar ke Tembalang 🙏</div>
       </div>
     </div>
   </header>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Masalahnya</span>
-        <h2>Pesanan lewat chat mudah terlewat</h2>
-        <p class="muted">Saat PO ramai, pesanan tenggelam di antara ratusan chat. Jumlah salah ditulis, pesanan tercatat dua kali, dan pemilik harus menghitung ulang total per menu sebelum produksi.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card"><div class="icon-bubble">🔁</div><h3>Pesanan dobel</h3><p class="muted">Pelanggan mengirim ulang pesanan yang sama, dan keduanya ikut tercatat.</p></div>
-        <div class="card"><div class="icon-bubble">✏️</div><h3>Salah jumlah</h3><p class="muted">Menyalin dari chat ke buku atau spreadsheet rawan salah ketik.</p></div>
-        <div class="card"><div class="icon-bubble">💸</div><h3>Status bayar tidak jelas</h3><p class="muted">Bukti transfer tercecer, sulit tahu siapa yang sudah dan belum bayar.</p></div>
+      <div class="section-head"><span class="eyebrow">Masalahnya</span><h2>PO lewat chat cepat berantakan</h2></div>
+      <div class="pain">
+        <div class="card"><span data-icon="chat"></span><h3>Pesanan tenggelam</h3><p class="muted">Puluhan chat masuk bersamaan. Satu terlewat, satu pelanggan kecewa.</p></div>
+        <div class="card"><span data-icon="wallet"></span><h3>Lupa siapa yang belum bayar</h3><p class="muted">DP, lunas, dan transfer susulan dicatat di kepala atau di kertas.</p></div>
+        <div class="card"><span data-icon="clipboard"></span><h3>Hitung porsi manual</h3><p class="muted">Malam sebelum masak habis untuk menjumlah pesanan dan membagi alamat antar.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="cara-kerja">
+  <section class="section alt" id="cara">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Cara kerja</span><h2>Tiga langkah untuk PO yang rapi</h2></div>
-      <div class="grid grid-3">
-        <div class="card"><div class="step-num">1</div><h3>Susun menu dan jadwal</h3><p class="muted">Masukkan menu, harga, tanggal tutup PO, dan pilihan tanggal kirim.</p></div>
-        <div class="card"><div class="step-num">2</div><h3>Bagikan link pesanan</h3><p class="muted">Pasang di bio, status WhatsApp, atau grup. Pelanggan memilih menu, jumlah, dan tanggal kirim sendiri.</p></div>
-        <div class="card"><div class="step-num">3</div><h3>Tempel, rekap jadi</h3><p class="muted">Pesanan masuk WhatsApp dengan kode. Tempel chat-nya ke dasbor, dan rekap per tanggal kirim langsung tersusun.</p></div>
+      <div class="section-head"><span class="eyebrow">Cara kerja</span><h2>Tiga langkah, satu link</h2></div>
+      <ol class="flow" style="padding:0;margin:0">
+        <li><h3>Buka batch PO</h3><p>Pilih menu, tanggal tutup, tanggal kirim, kuota porsi, dan besar DP.</p></li>
+        <li><h3>Bagikan link pesanan</h3><p>Pelanggan memilih menu, area antar, dan langsung melihat total plus ongkir.</p></li>
+        <li><h3>Rekap tersusun sendiri</h3><p>Tempel pesanan dari chat, lalu lihat daftar masak, tagihan, dan rute antar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Fitur</span><h2>Semua yang dibutuhkan satu batch PO</h2></div>
+      <div class="bento">
+        <div class="card wide"><span data-icon="clipboard"></span><h3 style="color:#fff">Daftar masak otomatis</h3><p>Jumlah tiap menu per batch langsung terhitung. Centang yang sudah dimasak, lalu cetak untuk dapur.</p></div>
+        <div class="card"><span data-icon="target"></span><h3>Kuota dan batas waktu</h3><p>Link tertutup sendiri setelah tanggal tutup, dan dasbor memberi tanda saat kuota hampir penuh.</p></div>
+        <div class="card"><span data-icon="wallet"></span><h3>DP dan pelunasan</h3><p>Catat setiap transfer. Sisa tagihan dan pengingat WhatsApp siap dikirim.</p></div>
+        <div class="card"><span data-icon="truck"></span><h3>Antar per area</h3><p>Ongkir per area dihitung di form, dan alamat dikelompokkan untuk kurir.</p></div>
+        <div class="card"><span data-icon="users"></span><h3>Data pelanggan</h3><p>Lihat pelanggan setia dan kabari mereka setiap batch baru dibuka.</p></div>
+        <div class="card"><span data-icon="receipt"></span><h3>Nota lewat WhatsApp</h3><p>Rincian pesanan, total, dan rekening terkirim rapi dalam satu ketukan.</p></div>
+        <div class="card"><span data-icon="chart"></span><h3>Omzet dan laba kotor</h3><p>Isi modal per menu untuk melihat untung tiap batch.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="harga">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Harga</span>
-        <h2>Gratis selama masa uji coba</h2>
-        <p class="muted">Kami sedang menguji PesanDulu bersama penjual PO dan katering rumahan di Semarang.</p>
-      </div>
-      <div class="grid grid-2" style="max-width:820px;margin:0 auto">
-        <div class="card price-card">
-          <h3>Uji Coba</h3>
-          <div class="price">Gratis</div>
-          <ul class="check-list">
-            <li>Link pesanan tanpa batas</li>
-            <li>Rekap per tanggal kirim dan per menu</li>
-            <li>Status bayar dan status kirim</li>
-            <li>Unduh rekap ke Excel (CSV)</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="app.html">Mulai sekarang</a>
+      <div class="section-head center center"><span class="eyebrow">Harga</span><h2>Mulai gratis, naik saat PO makin ramai</h2><p class="muted">Pro bisa dicoba gratis <span data-trial>14</span> hari tanpa kartu kredit.</p></div>
+      <div class="price-receipts">
+        <div class="receipt">
+          <div class="r-head">Gratis</div><div class="r-sub">untuk mulai mencoba</div><hr>
+          <div class="r-price">Rp0<small>/bulan</small></div><hr>
+          <div class="r-row"><span>Batch aktif</span><span class="lead-dots"></span><span data-lim="batchAktif">1</span></div>
+          <div class="r-row"><span>Pesanan/bulan</span><span class="lead-dots"></span><span data-lim="pesananPerBulan">30</span></div>
+          <div class="r-row"><span>Menu</span><span class="lead-dots"></span><span data-lim="menu">8</span></div>
+          <div class="r-row"><span>Daftar masak</span><span class="lead-dots"></span><span>YA</span></div>
+          <div class="r-row"><span>Nota WhatsApp</span><span class="lead-dots"></span><span>YA</span></div>
+          <hr><a class="btn btn-ghost" href="app.html" data-cta-track="price-free">Mulai gratis</a>
         </div>
-        <div class="card price-card featured">
-          <span class="badge" style="align-self:flex-start">Early access</span>
-          <h3 style="margin-top:10px">Dibantu Tim</h3>
-          <div class="price">Gratis <span>saat uji coba</span></div>
-          <ul class="check-list">
-            <li>Tim membantu menyusun menu dan link PO pertamamu</li>
-            <li>Harga khusus saat paket berlangganan dibuka</li>
-            <li>Ikut menentukan fitur berikutnya</li>
-          </ul>
-          <button class="btn btn-primary btn-block" data-event="Lead" data-cta="harga-early" data-wa="Halo PesanDulu, saya penjual PO/katering dan tertarik ikut early access. Nama usaha: ... Produk: ... Rata-rata pesanan per PO: ...">Daftar lewat WhatsApp</button>
+        <div class="receipt">
+          <span class="stamp">FAVORIT</span>
+          <div class="r-head">Pro</div><div class="r-sub">untuk PO rutin tiap minggu</div><hr>
+          <div class="r-price"><span data-price="pro">Rp29.000</span><small>/bulan</small></div><hr>
+          <div class="r-row"><span>Batch aktif</span><span class="lead-dots"></span><span>TANPA BATAS</span></div>
+          <div class="r-row"><span>Pesanan</span><span class="lead-dots"></span><span>TANPA BATAS</span></div>
+          <div class="r-row"><span>Kabari pelanggan</span><span class="lead-dots"></span><span>YA</span></div>
+          <div class="r-row"><span>Unduh rekap CSV</span><span class="lead-dots"></span><span>YA</span></div>
+          <div class="r-row"><span>Laba kotor</span><span class="lead-dots"></span><span>YA</span></div>
+          <hr><a class="btn btn-primary" href="app.html#toko" data-cta-track="price-pro">Coba Pro gratis</a>
+        </div>
+        <div class="receipt">
+          <div class="r-head">Bisnis</div><div class="r-sub">dibantu tim PesanDulu</div><hr>
+          <div class="r-price"><span data-price="bisnis">Rp79.000</span><small>/bulan</small></div><hr>
+          <div class="r-row"><span>Semua fitur Pro</span><span class="lead-dots"></span><span>YA</span></div>
+          <div class="r-row"><span>Setup menu & link</span><span class="lead-dots"></span><span>DIBANTU</span></div>
+          <div class="r-row"><span>Poster PO tiap batch</span><span class="lead-dots"></span><span>4/BULAN</span></div>
+          <div class="r-row"><span>Laporan bulanan</span><span class="lead-dots"></span><span>YA</span></div>
+          <hr><button class="btn btn-accent" data-wa="Halo PesanDulu, saya tertarik paket Bisnis untuk usaha PO saya." data-event="InitiateCheckout" data-cta="price-bisnis">Tanya via WhatsApp</button>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="faq">
-    <div class="container" style="max-width:760px">
-      <div class="section-head"><h2>Pertanyaan yang sering muncul</h2></div>
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang sering muncul</h2></div>
       <div class="faq">
-        <details><summary>Apa bedanya dengan Google Form?</summary><p>Google Form hanya mengumpulkan jawaban. PesanDulu menghitung total harga untuk pelanggan, lalu menyusun rekap jumlah per menu, per tanggal kirim, dan status bayar tanpa rumus spreadsheet.</p></details>
-        <details><summary>Apakah pelanggan perlu daftar?</summary><p>Tidak. Pelanggan cukup membuka link, memilih menu, dan menekan tombol kirim ke WhatsApp.</p></details>
-        <details><summary>Bagaimana kalau pelanggan pesan lewat chat biasa?</summary><p>Pesanan bisa ditambahkan manual di dasbor, jadi semua pesanan tetap ada di satu rekap.</p></details>
-        <details><summary>Data pesanan disimpan di mana?</summary><p>Pada versi uji coba, data tersimpan di browser perangkat penjual. Rekap bisa diunduh kapan saja.</p></details>
+        <details><summary>Apa bedanya dengan Google Form?</summary><div>Google Form hanya mengumpulkan jawaban. PesanDulu menghitung total dan ongkir untuk pelanggan, menjaga kuota dan tanggal tutup, lalu menyusun daftar masak, tagihan DP, dan alamat antar tanpa rumus.</div></details>
+        <details><summary>Apakah pelanggan perlu daftar atau pasang aplikasi?</summary><div>Tidak. Pelanggan membuka link, memilih menu, lalu pesanannya terkirim ke WhatsApp penjual lengkap dengan kode pesanan.</div></details>
+        <details><summary>Bagaimana pesanan masuk ke dasbor?</summary><div>Salin chat pesanan yang berisi kode, lalu tempel di menu Impor. Pesanan lewat chat biasa juga bisa ditambahkan manual.</div></details>
+        <details><summary>Data pesanan disimpan di mana?</summary><div>Pada versi uji coba, data tersimpan di browser perangkat penjual. Cadangan data bisa diunduh dan dipulihkan kapan saja.</div></details>
+        <details><summary>Bagaimana cara membayar paket Pro?</summary><div>Ajukan lewat tombol di dasbor. Tim akan menghubungi lewat WhatsApp untuk pembayaran transfer atau e-wallet.</div></details>
       </div>
     </div>
   </section>
@@ -126,21 +158,26 @@
   <section class="section" style="padding-top:0">
     <div class="container">
       <div class="cta-band">
-        <h2>PO berikutnya, biar rekapnya yang bekerja</h2>
-        <p>Buat link pesanan pertamamu dalam 5 menit.</p>
-        <a class="btn btn-primary btn-lg" href="app.html" data-cta="footer">Buat link PO</a>
+        <h2>Batch PO berikutnya, biar rekapnya yang bekerja</h2>
+        <p>Siapkan menu dan link pesanan dalam lima menit.</p>
+        <a class="btn btn-primary btn-lg" href="app.html" data-cta-track="footer">Buka dasbor PesanDulu</a>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <div class="container">
-      <span>© <span data-year></span> PesanDulu, produk Kelompok 7 Lab Pemrograman, Bisnis Digital Undip.</span>
-      <a href="../../">Produk lain dari Kelompok 7</a>
-    </div>
+    <div class="container"><span>© <span data-year></span> PesanDulu · Kelompok 7 Lab Pemrograman</span><a href="../../">Produk lainnya</a></div>
   </footer>
-
   <script src="config.js"></script>
   <script src="../_shared/kit.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var c = window.CONFIG || {}, p = c.paket || {};
+      Kit.$$("[data-price]").forEach(function (el) { var k = p[el.dataset.price]; if (k) el.textContent = Kit.rp(k.harga); });
+      Kit.$$("[data-lim]").forEach(function (el) { if (p.gratis && p.gratis[el.dataset.lim]) el.textContent = p.gratis[el.dataset.lim]; });
+      Kit.$$("[data-trial]").forEach(function (el) { el.textContent = c.trialHari || 14; });
+      Kit.$$("[data-cta-track]").forEach(function (a) { a.addEventListener("click", function () { Kit.track("ClickCTA", { cta: a.dataset.ctaTrack }); }); });
+    });
+  </script>
 </body>
 </html>
