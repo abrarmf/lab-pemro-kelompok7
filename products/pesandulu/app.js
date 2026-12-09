@@ -141,7 +141,11 @@
       o: S.ongkir.map((x) => [x.area, x.biaya]),
       r: t.bank && t.norek ? [t.bank, t.norek, t.atasnama] : null
     };
-    return location.href.replace(/app\.html.*$/, "") + "order.html#" + Kit.encode(payload);
+    /* Dibuat dari path halaman ini, bukan nama file literal "app.html": sejumlah hosting statis
+       (misalnya Cloudflare Pages) otomatis mengubah "app.html" menjadi "/app" di address bar,
+       jadi mencari teks "app.html" di URL tidak selalu berhasil. */
+    const dir = location.origin + location.pathname.replace(/[^/]*$/, "");
+    return dir + "order.html#" + Kit.encode(payload);
   }
 
   /* ---------- Data contoh ---------- */
