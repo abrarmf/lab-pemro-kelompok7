@@ -1,0 +1,52 @@
+# Deploy PesanDulu ke Cloudflare Pages
+
+Panduan ini khusus untuk produk **PesanDulu** (branch `pesandulu`), sesuai arahan Pak Nana: hosting pakai Cloudflare karena gratis. Anggota lain bisa pakai pola yang sama di branch produk masing-masing.
+
+## Kenapa deploy dari root repo, bukan dari folder `products/pesandulu/` saja
+
+File di folder ini memakai path relatif ke komponen bersama, misalnya:
+
+```html
+<link rel="stylesheet" href="../_shared/base.css">
+...
+<a href="../../">Produk lainnya</a>
+```
+
+Kalau "Build output directory" di Cloudflare diisi `products/pesandulu`, folder `_shared/` dan file produk lain ikut tidak terupload (karena ada di luar folder itu), jadi CSS dan link "Produk lainnya" akan rusak. Supaya **tidak perlu ubah satu baris kode pun** di `products/pesandulu/`, cara paling aman adalah deploy seluruh isi repo (biarkan output directory kosong/root) — sama seperti yang sudah berjalan di GitHub Pages sekarang.
+
+## Langkah-langkah
+
+1. Buka [dash.cloudflare.com](https://dash.cloudflare.com) → masuk/daftar akun gratis.
+2. Di sidebar, pilih **Workers & Pages** → **Create** → tab **Pages** → **Connect to Git**.
+3. Pilih (atau hubungkan dulu) akun GitHub-mu, lalu pilih repo **`abrarmf/lab-pemro-kelompok7`**.
+4. Di pengaturan build:
+   - **Production branch**: pilih **`pesandulu`** (bukan `main`) — supaya project Cloudflare ini auto-deploy dari branch kamu sendiri.
+   - **Framework preset**: `None`
+   - **Build command**: kosongkan (situs ini statis HTML/CSS/JS, tidak perlu proses build)
+   - **Build output directory**: `/` (biarkan default, jangan diisi `products/pesandulu`)
+5. Klik **Save and Deploy**. Tunggu beberapa puluh detik sampai status jadi "Success".
+6. Beri nama project yang mudah dikenali, misalnya `pesandulu-kelompok7`. URL yang didapat otomatis: `https://pesandulu-kelompok7.pages.dev/`.
+7. Produk PesanDulu bisa diakses di:
+   **`https://pesandulu-kelompok7.pages.dev/products/pesandulu/`**
+   (dasbor penjual di `.../products/pesandulu/app.html`, form pelanggan otomatis lewat link batch dari dasbor).
+
+## Auto-deploy saat ada pembaruan
+
+Setelah tersambung, **setiap kamu `git push` ke branch `pesandulu`**, Cloudflare otomatis build ulang dan deploy versi terbaru dalam hitungan detik — jadi sudah memenuhi arahan "update di GitHub kalau ada pembaruan".
+
+## Opsional: supaya URL langsung ke PesanDulu tanpa `/products/pesandulu/`
+
+Kalau mau linknya lebih pendek dan langsung ke halaman PesanDulu (bukan ke halaman daftar 5 produk), bisa tambahkan satu file redirect di root repo:
+
+```
+# _redirects (di root repo, bukan di dalam products/pesandulu/)
+/  /products/pesandulu/  301
+```
+
+File ini **di luar folder `products/pesandulu/`**, jadi kalau kamu mau, bilang dulu — nanti aku tambahkan khusus di branch `pesandulu` ini saja (tidak menyentuh `main` atau branch anggota lain), supaya tidak melanggar aturan "hanya kerjakan bagianku".
+
+## Catatan
+
+- Hosting Cloudflare Pages gratis tanpa batas bandwidth untuk project statis seperti ini — sesuai arahan "bisa gratis".
+- Data toko/pesanan tetap tersimpan di `localStorage` browser masing-masing penjual (lihat `products/README.md`), jadi pindah hosting dari GitHub Pages ke Cloudflare Pages tidak memengaruhi data yang sudah ada — hanya alamat website yang berubah.
+- GitHub Pages yang sekarang (`https://abrarmf.github.io/lab-pemro-kelompok7/...`) boleh tetap dibiarkan aktif sebagai cadangan; tidak ada konflik dengan Cloudflare Pages.
