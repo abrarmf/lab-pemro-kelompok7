@@ -2,6 +2,54 @@
 
 Panduan ini khusus untuk produk **PesanDulu** (branch `pesandulu`), sesuai arahan Pak Nana: hosting pakai Cloudflare karena gratis. Anggota lain bisa pakai pola yang sama di branch produk masing-masing.
 
+## Penting: dua cara upload, cuma satu yang mendukung fitur "Sinkron pesanan online"
+
+PesanDulu sekarang punya fitur sinkron pesanan lintas-device (`functions/api/orders.js` + Cloudflare KV, lihat bagian bawah). Fitur ini butuh **Cloudflare Pages Functions**, dan Cloudflare **tidak mendukung Functions lewat drag-and-drop zip di dashboard** (ini batasan resmi dari Cloudflare, bukan kesalahan kode). Jadi:
+
+| Cara upload | Functions/sinkron online jalan? |
+|---|---|
+| Drag-and-drop zip di dashboard (cara paling gampang) | **Tidak** — otomatis balik ke alur manual WhatsApp + Impor dari chat, tidak error, cuma fitur sinkronnya tidak aktif |
+| **Wrangler CLI** (`npx wrangler pages deploy`) | **Ya** |
+| Connect to Git (perlu akses GitHub Abrar) | **Ya** |
+
+Kalau cuma mau situsnya online tanpa fitur sinkron, drag-and-drop zip biasa tetap bisa dipakai seperti sebelumnya. Kalau mau fitur sinkron aktif, pakai **Wrangler CLI** (panduan di bawah) — tidak perlu akses ke akun GitHub Abrar sama sekali.
+
+## Cara aktifkan fitur sinkron: Wrangler CLI + KV namespace
+
+Jalankan semua ini di **terminal laptop kamu sendiri** (bukan di sini), dari folder hasil extract zip yang dikirim.
+
+1. **Pastikan Node.js terpasang.** Cek dengan `node -v` di terminal. Kalau belum ada, install dulu dari [nodejs.org](https://nodejs.org) (pilih versi LTS).
+2. **Extract zip** yang dikirim ke satu folder, misalnya `pesandulu-deploy/`. Wrangler butuh folder asli, bukan file `.zip`.
+3. Buka terminal, `cd` ke folder itu.
+4. **Login ke akun Cloudflare-mu**:
+   ```
+   npx wrangler login
+   ```
+   Ini akan buka browser untuk konfirmasi — login pakai akun Cloudflare kamu sendiri (bukan akun Abrar).
+5. **Buat KV namespace** (tempat penyimpanan data pesanan, pengganti database):
+   ```
+   npx wrangler kv namespace create PESANDULU_KV
+   ```
+   Catat `id` yang muncul di output-nya.
+6. **Deploy pertama kali:**
+   ```
+   npx wrangler pages deploy . --project-name=pesandulu-kelompok7
+   ```
+   Kalau ditanya, pilih "Create a new project". Nama project bebas, tapi pakai nama yang sama terus untuk deploy berikutnya.
+7. **Ikat KV namespace ke project** (sekali saja, lewat dashboard — Wrangler CLI tidak selalu mengikat binding otomatis ke project yang sudah ada):
+   - Buka [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → pilih project `pesandulu-kelompok7`.
+   - Tab **Settings** → **Functions** → bagian **KV namespace bindings** → **Add binding**.
+   - Variable name: `PESANDULU_KV` (harus persis ini, dipakai di kode `functions/api/orders.js`).
+   - KV namespace: pilih yang baru dibuat di langkah 5.
+   - Terapkan untuk environment **Production** (dan **Preview** kalau ada pilihannya).
+8. **Deploy ulang** supaya binding-nya aktif:
+   ```
+   npx wrangler pages deploy . --project-name=pesandulu-kelompok7
+   ```
+9. Selesai. Buka situsnya, coba alur: buka link pesanan di satu device, isi & kirim, lalu buka dasbor di device lain dan klik tombol **"Sinkron"** (atau tunggu, karena dasbor otomatis coba sinkron tiap kali dibuka).
+
+**Update kode berikutnya:** tiap ada perubahan (atau tiap aku kirim ulang file), ulangi saja langkah 6 (`npx wrangler pages deploy . --project-name=pesandulu-kelompok7`) dari folder yang sudah diperbarui — tidak perlu ulang langkah login/KV lagi.
+
 ## Kenapa deploy dari root repo, bukan dari folder `products/pesandulu/` saja
 
 File di folder ini memakai path relatif ke komponen bersama, misalnya:

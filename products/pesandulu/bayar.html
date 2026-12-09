@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PesanDulu: Pembayaran Paket</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Karla:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="order-page">
+    <div id="no-toko" class="empty hidden" style="margin-top:40px">
+      <span data-icon="store"></span>
+      <h2>Siapkan tokomu dulu</h2>
+      <p>Buat toko dan batch PO pertama sebelum upgrade paket. <a href="app.html">Buka dasbor PesanDulu</a>.</p>
+    </div>
+
+    <section id="pay" class="hidden" style="max-width:480px;margin:32px auto">
+      <header style="margin-bottom:16px;text-align:center">
+        <span class="eyebrow">Pembayaran</span>
+        <h1 style="font-size:clamp(1.6rem,5vw,2.2rem);margin:6px 0">Upgrade ke <span id="p-nama">Pro</span></h1>
+      </header>
+
+      <div class="receipt" id="p-receipt">
+        <div class="r-head">Ringkasan</div>
+        <div class="r-sub" id="p-toko"></div>
+        <hr>
+        <div class="r-row"><span>Paket</span><span class="lead-dots"></span><span id="p-nama2">Pro</span></div>
+        <div class="r-row"><span>Tagihan</span><span class="lead-dots"></span><span>Bulanan</span></div>
+        <hr>
+        <div class="r-total"><span>TOTAL</span><span id="p-harga">Rp0</span></div>
+        <div class="barcode"></div>
+        <span class="stamp">SIMULASI</span>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <p class="small" style="background:#fef3c7;border-radius:10px;padding:10px 12px;margin:0 0 14px;line-height:1.5">
+          <b>Halaman contoh (simulasi).</b> Ini bukan transaksi sungguhan — belum tersambung ke payment gateway asli. Nomor rekening di bawah hanya contoh tampilan untuk demo UAS.
+        </p>
+        <h3 style="margin-top:0">Transfer ke rekening contoh</h3>
+        <div class="r-row"><span id="p-bank">Bank Demo</span><span class="lead-dots"></span><span class="mono" id="p-norek">0000000000</span></div>
+        <div class="small muted" style="margin-top:2px">a.n. <span id="p-atasnama">-</span></div>
+        <button class="btn btn-primary btn-lg btn-block" id="p-confirm" style="margin-top:18px">Saya sudah transfer (simulasi)</button>
+        <p class="small muted center" style="margin-top:10px">Klik tombol di atas untuk mensimulasikan pembayaran berhasil dan langsung membuka fitur paket ini di dasbor.</p>
+      </div>
+    </section>
+
+    <section id="done" class="hidden" style="max-width:480px;margin:32px auto">
+      <div class="receipt">
+        <div class="r-head">Pembayaran diterima</div>
+        <div class="r-sub" id="d-sub"></div>
+        <hr>
+        <p class="small" style="margin:0">Paket <b id="d-nama">Pro</b> sudah aktif di dasbor kamu (simulasi).</p>
+        <div class="barcode"></div>
+        <span class="stamp">LUNAS</span>
+      </div>
+      <div class="btn-row" style="margin-top:20px;justify-content:center">
+        <a class="btn btn-primary btn-lg" href="app.html#toko">Kembali ke dasbor</a>
+      </div>
+    </section>
+  </div>
+  <script src="config.js"></script>
+  <script src="../_shared/kit.js"></script>
+  <script src="bayar.js"></script>
+</body>
+</html>

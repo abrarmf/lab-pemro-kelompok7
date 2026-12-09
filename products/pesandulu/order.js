@@ -91,6 +91,23 @@
         return;
       }
       const code = "PD2." + Kit.encode({ b: D.b.i, n: d.nama, w: d.wa, m: s.antar ? "antar" : "ambil", ar: s.area, a: s.antar ? d.alamat : "", c: d.catatan || "", it: s.items.map((x) => [x.id, x.qty]), t: Date.now() });
+
+      /* Kirim juga ke API (functions/api/orders.js) supaya pesanan langsung masuk ke
+         dasbor penjual walau HP-nya beda dengan HP pelanggan ini -- tanpa perlu
+         penjual tempel kode dari chat secara manual. Diam-diam dilewati kalau API-nya
+         belum ada di hosting ini (misal masih GitHub Pages, atau KV belum diikat);
+         kode PD2 di pesan WhatsApp di bawah tetap jadi cadangan impor manual. */
+      if (D.t.i) {
+        fetch("api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tokoId: D.t.i,
+            order: { kode: code, batch: D.b.i, nama: d.nama, wa: d.wa, metode: s.antar ? "antar" : "ambil", area: s.area, alamat: s.antar ? d.alamat : "", catatan: d.catatan || "", items: s.items.map((x) => [x.id, x.qty]), at: new Date().toISOString() }
+          })
+        }).catch(() => {});
+      }
+
       waText = "Halo " + D.t.n + ", saya mau pesan (" + D.b.n + ", kirim " + Kit.date(D.b.k) + "):\n" +
         s.items.map((x) => "- " + x.qty + " " + x.satuan + " " + x.nama + " = " + rp(x.qty * x.harga)).join("\n") +
         (s.og ? "\nOngkir " + s.area + ": " + rp(s.og) : "") + "\nTotal: " + rp(s.total) + (s.dp ? "\n" + (D.b.dp === 100 ? "Bayar di depan" : "DP " + D.b.dp + "%") + ": " + rp(s.dp) : "") +
