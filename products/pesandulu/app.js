@@ -136,7 +136,7 @@
     const t = S.toko;
     const payload = {
       v: 2,
-      t: { n: t.nama, w: t.wa, k: t.kota || "", am: t.ambil ? (t.alamatAmbil || "-") : "" },
+      t: { i: t.id || "", n: t.nama, w: t.wa, k: t.kota || "", am: t.ambil ? (t.alamatAmbil || "-") : "" },
       b: { i: b.id, n: b.nama, tu: b.tutup, k: b.kirim, dp: b.dp || 0, q: b.kuota || 0 },
       m: b.menu.map(menuById).filter((m) => m && m.aktif !== false).map((m) => [m.id, m.nama, m.harga, m.satuan]),
       o: S.ongkir.map((x) => [x.area, x.biaya]),
@@ -153,7 +153,7 @@
   function sample() {
     const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return Kit.isoDate(x); };
     S = blank();
-    S.toko = { nama: "Dapur Bu Rini", wa: "6281234567890", kota: "Semarang", ambil: true, alamatAmbil: "Jl. Banjarsari No. 12, Tembalang", bank: "BCA", norek: "1234567890", atasnama: "Rini Astuti" };
+    S.toko = { id: Kit.uid(), secret: Kit.uid() + Kit.uid(), nama: "Dapur Bu Rini", wa: "6281234567890", kota: "Semarang", ambil: true, alamatAmbil: "Jl. Banjarsari No. 12, Tembalang", bank: "BCA", norek: "1234567890", atasnama: "Rini Astuti" };
     S.ongkir = [{ id: Kit.uid(), area: "Tembalang", biaya: 5000 }, { id: Kit.uid(), area: "Banyumanik", biaya: 10000 }, { id: Kit.uid(), area: "Semarang Tengah", biaya: 15000 }];
     const m = [["Nasi bakar ayam", 22000, "porsi", 13000], ["Risol mayo", 4000, "pcs", 2200], ["Lemper ayam", 3500, "pcs", 1800], ["Es teh jumbo", 6000, "cup", 2000]];
     S.menu = m.map((x) => ({ id: Kit.uid(), nama: x[0], harga: x[1], satuan: x[2], modal: x[3], aktif: true }));
@@ -196,7 +196,13 @@
     const f = $("#sf");
     if (setupStep === 1) {
       if (S.toko) Kit.fill(f, S.toko);
-      Kit.form(f, (d) => { S.toko = Object.assign(S.toko || {}, d); save(); setupStep = 2; renderSetup(); });
+      Kit.form(f, (d) => {
+        const prev = S.toko || {};
+        /* id ikut di link pesanan (publik), secret cuma dipakai dasbor sendiri buat ambil
+           data lewat API -- lihat functions/api/orders.js */
+        S.toko = Object.assign({ id: prev.id || Kit.uid(), secret: prev.secret || (Kit.uid() + Kit.uid()) }, prev, d);
+        save(); setupStep = 2; renderSetup();
+      });
       $("#s-sample").onclick = () => { sample(); Kit.track("UseSample"); boot(); };
     } else if (setupStep === 2) {
       Kit.form(f, (d) => { if (!modalOk(f, d)) return; setupMenu.push(Object.assign({ id: Kit.uid(), aktif: true }, d)); renderSetup(); $("#m-nama").focus(); });
@@ -380,6 +386,53 @@
       });
     });
     if (t.sisa <= 0) { Kit.toast("Pesanan ini sudah lunas"); }
+  }
+
+  /* ---------- Sinkron pesanan online (lewat functions/api/orders.js) ----------
+     Alur: pelanggan isi order.html -> dikirim ke API (KV Cloudflare) + WhatsApp.
+     Dasbor ambil pesanan baru dari API ini, cocok dipakai lintas-device (HP pelanggan
+     beda dengan HP/laptop penjual). Kalau API belum terpasang (misal masih di-hosting
+     di GitHub Pages, atau KV belum diikat), ini diam-diam gagal dan alur Impor dari chat
+     manual tetap bisa dipakai sebagai cadangan. */
+  async function syncOrders(showToast) {
+    if (!S.toko || !S.toko.id || !S.toko.secret) return;
+    let res;
+    try {
+      res = await fetch("api/orders?tokoId=" + encodeURIComponent(S.toko.id) + "&secret=" + encodeURIComponent(S.toko.secret));
+    } catch (e) {
+      if (showToast) Kit.toast("Sinkron gagal, cek koneksi internet");
+      return;
+    }
+    if (!res.ok) {
+      if (showToast) Kit.toast(res.status === 404 ? "Fitur sinkron online belum aktif di hosting ini" : "Sinkron gagal (" + res.status + ")");
+      return;
+    }
+    let data;
+    try { data = await res.json(); } catch (e) { return; }
+    const existing = new Set(S.pesanan.map((o) => o.remoteId).filter(Boolean));
+    let added = 0;
+    (data.orders || []).forEach((r) => {
+      if (existing.has(r.id)) return;
+      const b = batchById(r.batch);
+      if (!b) return;
+      const items = (r.items || []).map(([menuId, qty]) => {
+        const m = menuById(menuId);
+        return m && qty > 0 ? { menu: m.id, nama: m.nama, harga: m.harga, satuan: m.satuan, qty: Math.min(999, Math.floor(qty)) } : null;
+      }).filter(Boolean);
+      if (!items.length) return;
+      const ong = r.metode === "antar" ? (S.ongkir.find((a) => a.area === r.area) || {}).biaya || 0 : 0;
+      S.pesanan.unshift({
+        id: Kit.uid(), remoteId: r.id, kode: r.kode || "", batch: r.batch,
+        nama: String(r.nama || "Tanpa nama").slice(0, 50), wa: Kit.normPhone(r.wa || ""),
+        metode: r.metode === "ambil" ? "ambil" : "antar", area: r.area || "", ongkir: ong,
+        alamat: String(r.alamat || "").slice(0, 200), catatan: String(r.catatan || "").slice(0, 120),
+        items, dibayar: 0, metodeBayar: "Transfer bank", status: "baru",
+        at: r.at || new Date().toISOString(), sumber: "online"
+      });
+      added++;
+    });
+    if (added) { save(); Kit.toast(added + " pesanan baru masuk otomatis"); render(); }
+    else if (showToast) Kit.toast("Tidak ada pesanan baru");
   }
 
   /* ---------- Modal: impor dari chat ---------- */
@@ -697,7 +750,9 @@
       Kit.nav(Object.keys(TITLES), (v) => { current = v; render(); });
       $("#btn-import").onclick = importModal;
       $("#btn-add").onclick = () => orderModal();
+      $("#btn-sync").onclick = () => syncOrders(true);
       $("#plan-card").onclick = (e) => { if (e.target.closest("[data-upgrade]")) upgrade("sidebar", "Jualan lebih leluasa dengan paket Pro"); };
+      syncOrders(false); // coba ambil pesanan online begitu dasbor dibuka, diam-diam kalau gagal
     } else render();
   }
   document.addEventListener("DOMContentLoaded", boot);
