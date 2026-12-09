@@ -68,6 +68,7 @@
     const p = S.plan;
     if (p.tier === "trial" && p.trialEnd >= today()) return "Uji coba Pro, sisa " + (daysLeft(p.trialEnd) + 1) + " hari";
     if (p.tier === "pro") return "Paket Pro";
+    if (p.tier === "bisnis") return "Paket Bisnis";
     return "Paket Gratis";
   }
   function upgrade(feature, why) {
@@ -78,13 +79,13 @@
       '<p style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;margin:0">' + rp(P.pro.harga) + '<small class="muted" style="font-size:.9rem">/bulan</small></p>' +
       '<div class="modal-actions"><button class="btn btn-ghost" data-close>Nanti saja</button>' +
       (S.plan.trialUsed ? "" : '<button class="btn btn-soft" data-trial>' + I("gift") + " Coba gratis " + TRIAL + " hari</button>") +
-      '<button class="btn btn-wa" data-buy>' + I("chat") + " Ajukan Pro</button></div>",
+      '<button class="btn btn-primary" data-buy>' + I("wallet") + " Bayar Pro</button></div>",
       (m, close) => {
         const t = m.querySelector("[data-trial]");
         if (t) t.addEventListener("click", () => { startTrial(); close(); });
         m.querySelector("[data-buy]").addEventListener("click", () => {
-          Kit.openWa("Halo PesanDulu, saya ingin berlangganan paket Pro (" + rp(P.pro.harga) + "/bulan) untuk toko " + (S.toko ? S.toko.nama : "") + ".", "InitiateCheckout", { plan: "Pro", value: P.pro.harga, currency: "IDR" });
           close();
+          location.href = "bayar.html?plan=pro";
         });
       }
     );
@@ -673,8 +674,8 @@
       }
       case "del-area": S.ongkir = S.ongkir.filter((x) => x.id !== id); save(); render(); break;
       case "trial": startTrial(); break;
-      case "buy-pro": Kit.openWa("Halo PesanDulu, saya ingin berlangganan paket Pro (" + rp(P.pro.harga) + "/bulan) untuk toko " + S.toko.nama + ".", "InitiateCheckout", { plan: "Pro", value: P.pro.harga, currency: "IDR" }); break;
-      case "buy-bisnis": Kit.openWa("Halo PesanDulu, saya tertarik paket Bisnis (" + rp(P.bisnis.harga) + "/bulan) untuk toko " + S.toko.nama + ".", "InitiateCheckout", { plan: "Bisnis", value: P.bisnis.harga, currency: "IDR" }); break;
+      case "buy-pro": location.href = "bayar.html?plan=pro"; break;
+      case "buy-bisnis": location.href = "bayar.html?plan=bisnis"; break;
       case "backup": Kit.download("pesandulu-cadangan-" + today() + ".json", JSON.stringify(S, null, 1), "application/json"); break;
       case "reset": if (confirm("Hapus semua data toko, menu, batch, dan pesanan di browser ini?")) { db.clear(); S = blank(); setupStep = 1; setupMenu = []; boot(); } break;
     }
