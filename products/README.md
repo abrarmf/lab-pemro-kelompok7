@@ -1,6 +1,6 @@
 # Produk Tahap 3
 
-Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun dari lima ide pilihan kelompok. Semua bisa dibuka langsung di browser dan di-hosting gratis di GitHub Pages.
+Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun dari lima ide pilihan kelompok. Semua bisa dibuka langsung di browser dan di-hosting gratis di Cloudflare Pages (cara deploy ada di `deploy-cloudflare.sh` di root repo).
 
 | Folder | Produk | Masalah (no. Tahap 1) | Halaman |
 |---|---|---|---|
