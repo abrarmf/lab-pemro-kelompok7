@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bayar dengan QRIS · KelolaKos</title>
+  <meta name="description" content="Bayar KelolaKos dengan QRIS dari semua e-wallet dan m-banking.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../_shared/qris/qris-bayar.css">
+</head>
+<body class="pay-body">
+  <nav class="nav">
+    <div class="container">
+      <a class="logo" href="./"><span class="logo-mark" data-icon="building"></span>KelolaKos</a>
+      <span class="pay-secure"><span data-icon="lock"></span><span>Pembayaran QRIS</span></span>
+    </div>
+  </nav>
+
+  <!-- Isi halaman dibuat oleh ../_shared/qris/qris-bayar.js; paket dan teksnya diatur di bayar.js -->
+  <div id="bayar"></div>
+
+  <footer class="footer"><div class="container"><span>© <span data-year></span> KelolaKos · Kelompok 7 Lab Pemrograman</span><a href="./">Kembali ke KelolaKos</a></div></footer>
+
+  <script src="config.js"></script>
+  <script src="../_shared/kit.js"></script>
+  <script src="../_shared/qris/qrcode.js"></script>
+  <script src="bayar.js"></script>
+  <script src="../_shared/qris/qris-bayar.js"></script>
+</body>
+</html>

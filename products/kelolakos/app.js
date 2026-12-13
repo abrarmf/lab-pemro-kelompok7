@@ -58,14 +58,15 @@
   function upgrade(feature, why) {
     Kit.track("ViewUpgrade", { feature });
     Kit.modal('<span class="badge">' + I("crown", "ico-sm") + " Pro</span><h3 style=\"margin-top:12px\">" + esc(why) + '</h3><p class="muted">Pro membuka kamar tanpa batas, pengingat massal, dan laporan CSV. Harga ' + rp(P.pro.perKamar) + "/kamar/bulan, minimal " + rp(P.pro.minimum) + '.</p><p style="font-size:1.6rem;font-weight:800;margin:0">' + rp(proPrice()) + '<small class="muted" style="font-size:.9rem">/bulan untuk ' + S.kamar.length + " kamar</small></p>" +
-      '<div class="modal-actions"><button class="btn btn-ghost" data-close>Nanti saja</button>' + (S.plan.trialUsed ? "" : '<button class="btn btn-soft" data-trial>' + I("gift") + " Coba " + TRIAL + " hari gratis</button>") + '<button class="btn btn-wa" data-buy>' + I("chat") + " Ajukan Pro</button></div>", (m, close) => {
+      '<div class="modal-actions"><button class="btn btn-ghost" data-close>Nanti saja</button>' + (S.plan.trialUsed ? "" : '<button class="btn btn-soft" data-trial>' + I("gift") + " Coba " + TRIAL + " hari gratis</button>") + '<button class="btn btn-primary" data-buy>' + I("wallet") + " Bayar Pro</button></div>", (m, close) => {
       const t = m.querySelector("[data-trial]"); if (t) t.onclick = () => { startTrial(); close(); };
       m.querySelector("[data-buy]").onclick = () => { buyPro(); close(); };
     });
     return false;
   }
   function startTrial() { const d = new Date(); d.setDate(d.getDate() + TRIAL - 1); S.plan = { tier: "trial", trialEnd: Kit.isoDate(d), trialUsed: true }; save(); Kit.track("StartTrial"); Kit.toast("Uji coba Pro aktif sampai " + Kit.date(S.plan.trialEnd)); render(); }
-  function buyPro() { Kit.openWa("Halo KelolaKos, saya ingin berlangganan Pro untuk " + S.kos.nama + " (" + S.kamar.length + " kamar, " + rp(proPrice()) + "/bulan).", "InitiateCheckout", { plan: "Pro", value: proPrice(), currency: "IDR" }); }
+  /* Berlangganan dibayar lewat QRIS di bayar.html; Pro terbuka setelah pembeli konfirmasi bayar */
+  function buyPro() { Kit.track("InitiateCheckout", { plan: "Pro", value: proPrice(), currency: "IDR" }); location.href = "bayar.html?plan=pro"; }
 
   /* ---------- WhatsApp ---------- */
   const rek = () => S.kos.bank ? S.kos.bank + " " + S.kos.norek + " a.n. " + S.kos.an : "";
@@ -344,7 +345,7 @@
       case "add-out": keluarModal(); break;
       case "trial": startTrial(); break;
       case "buy": buyPro(); break;
-      case "juragan": Kit.openWa("Halo KelolaKos, saya tertarik paket Juragan (" + rp(P.juragan.harga) + "/bulan) untuk " + S.kos.nama + ".", "InitiateCheckout", { plan: "Juragan", value: P.juragan.harga, currency: "IDR" }); break;
+      case "juragan": Kit.track("InitiateCheckout", { plan: "Juragan", value: P.juragan.harga, currency: "IDR" }); location.href = "bayar.html?plan=juragan"; break;
       case "mass": {
         if (!isPro()) { upgrade("mass", "Tagih semua penunggak sekaligus dengan Pro"); break; }
         const list = S.tagihan.filter((t) => t.periode === periode && st(t).sisa > 0);

@@ -160,7 +160,7 @@
 
   /* ---------- Pasang survei ---------- */
   let wz = 1, draft = {};
-  function stBadge(m) { const map = { menunggu: ["Menunggu pembayaran", "warn"], aktif: ["Aktif", "ok"], selesai: ["Selesai", "mute"] }; return '<span class="badge ' + map[m.status][1] + '">' + map[m.status][0] + "</span>"; }
+  function stBadge(m) { const map = { menunggu: [m.bayarRef ? "Menunggu verifikasi" : "Menunggu pembayaran", "warn"], aktif: ["Aktif", "ok"], selesai: ["Selesai", "mute"] }; return '<span class="badge ' + map[m.status][1] + '">' + map[m.status][0] + "</span>"; }
   function filtersOf(k) { return (k.gender ? 1 : 0) + (k.prov.length ? 1 : 0) + (k.status.length ? 1 : 0) + (k.rumpun.length ? 1 : 0); }
   function priceOf(d) {
     const k = d.k || { gender: "", prov: [], status: [], rumpun: [] };
@@ -228,22 +228,21 @@
       Kit.toast("Survei aktif dan tampil untuk responden yang cocok");
     } else {
       m.status = "menunggu";
-      waBayar(m);
     }
     S.mine.unshift(m); save(); draft = {}; wz = 1;
+    if (m.status === "menunggu") { bayarQris(m); return; }
     location.hash = "surveiku";
   }
-  function waBayar(m) {
-    const k = m.k;
-    Kit.openWa("Halo Responin, saya ingin memasang survei berbayar.\n\nJudul: " + m.judul + "\nLink: " + m.link + "\nDurasi: " + m.menit + " menit\nTarget: " + m.target + " responden\nTenggat: " + Kit.date(m.deadline) +
-      "\nKriteria: usia " + k.usia[0] + "–" + k.usia[1] + (k.gender ? ", " + GENDER[k.gender] : "") + (k.prov.length ? ", " + k.prov.join("/") : "") + (k.status.length ? ", " + k.status.join("/") : "") + (k.rumpun.length ? ", " + k.rumpun.join("/") : "") +
-      "\nTotal: " + rp(m.harga) + "\n\nNama: " + S.profile.nama + (S.profile.kampus ? " (" + S.profile.kampus + ")" : ""), "InitiateCheckout", { value: m.harga, currency: "IDR", plan: "Survei " + m.target });
+  /* Survei berbayar dibayar lewat QRIS di bayar.html; tim mengaktifkan setelah pembayaran cocok */
+  function bayarQris(m) {
+    Kit.track("InitiateCheckout", { value: m.harga, currency: "IDR", plan: "Survei " + m.target });
+    location.href = "bayar.html?tagihan=" + encodeURIComponent(m.id);
   }
   function vSurveiku() {
     view().innerHTML = '<div class="view-head"><div><h2>Survei yang kamu pasang</h2><p>Perbarui jumlah respon masuk untuk memantau target.</p></div><button class="btn btn-primary" data-view="pasang">' + I("plus") + " Pasang survei</button></div>" +
       (S.mine.length ? '<div class="feed">' + S.mine.map((m) => '<article class="card survey crop"><div style="display:flex;justify-content:space-between;gap:8px">' + stBadge(m) + '<span class="fig">' + (m.bayar === "poin" ? Kit.num(m.poin) + " poin" : rp(m.harga)) + "</span></div><h3>" + esc(m.judul) + '</h3><div class="meta"><span>' + I("clock", "ico-sm") + " " + m.menit + " menit</span><span>" + I("calendar", "ico-sm") + " tenggat " + Kit.date(m.deadline) + "</span></div>" + chips(m.k) +
         '<div><div class="small" style="display:flex;justify-content:space-between"><span>Respon masuk</span><b>' + Kit.num(m.masuk || 0) + " / " + Kit.num(m.target) + '</b></div><div class="bar" style="margin-top:6px"><span style="width:' + Math.min(100, (m.masuk || 0) / m.target * 100) + '%"></span></div></div>' +
-        '<div class="btn-row">' + (m.status === "menunggu" ? '<button class="btn btn-wa btn-sm" data-pay="' + m.id + '">' + I("chat", "ico-sm") + " Konfirmasi bayar</button>" : "") + (m.status !== "selesai" ? '<button class="btn btn-ghost btn-sm" data-upd="' + m.id + '">' + I("edit", "ico-sm") + ' Perbarui respon</button><button class="btn btn-ghost btn-sm" data-share="' + m.id + '">' + I("send", "ico-sm") + " Ajak teman</button>" : "") + '<button class="btn btn-ghost btn-sm btn-icon" data-del="' + m.id + '" aria-label="Hapus">' + I("trash", "ico-sm") + "</button></div></article>").join("") + "</div>"
+        '<div class="btn-row">' + (m.status === "menunggu" ? (m.bayarRef ? '<button class="btn btn-wa btn-sm" data-pay="' + m.id + '">' + I("chat", "ico-sm") + " Tanya status</button>" : '<button class="btn btn-primary btn-sm" data-pay="' + m.id + '">' + I("wallet", "ico-sm") + " Bayar QRIS</button>") : "") + (m.status !== "selesai" ? '<button class="btn btn-ghost btn-sm" data-upd="' + m.id + '">' + I("edit", "ico-sm") + ' Perbarui respon</button><button class="btn btn-ghost btn-sm" data-share="' + m.id + '">' + I("send", "ico-sm") + " Ajak teman</button>" : "") + '<button class="btn btn-ghost btn-sm btn-icon" data-del="' + m.id + '" aria-label="Hapus">' + I("trash", "ico-sm") + "</button></div></article>").join("") + "</div>"
         : '<div class="empty">' + I("file") + "<p>Belum ada survei.</p></div>");
   }
   function vPoin() {
@@ -265,7 +264,7 @@
     if ((b = t("[data-wz]"))) { wz = Number(b.dataset.wz); return render(); }
     const m = (b = t("[data-pay],[data-upd],[data-share],[data-del]")) && S.mine.find((x) => x.id === (b.dataset.pay || b.dataset.upd || b.dataset.share || b.dataset.del));
     if (!m) return;
-    if (b.dataset.pay) waBayar(m);
+    if (b.dataset.pay) { if (m.bayarRef) Kit.openWa("Halo Responin, saya sudah membayar survei \"" + m.judul + "\" (no. pesanan " + m.bayarRef + "). Mohon dicek statusnya.", "Contact"); else bayarQris(m); }
     if (b.dataset.share) Kit.copy("Halo! Aku butuh responden untuk penelitian \"" + m.judul + "\" (" + m.menit + " menit). Bantu isi ya:\n" + m.link + "\nTerima kasih banyak!");
     if (b.dataset.del && confirm("Hapus survei ini dari daftar?")) { S.mine = S.mine.filter((x) => x !== m); save(); render(); }
     if (b.dataset.upd) {

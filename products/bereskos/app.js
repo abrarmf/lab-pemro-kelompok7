@@ -134,7 +134,7 @@
       '<div class="kpi"><div class="k-label">' + I("alert", "ico-sm") + ' Belum dibayar</div><div class="k-val">' + rp(up.reduce((s, w) => s + bill(w).total, 0)) + '</div><div class="k-sub">' + up.length + " minggu</div></div>" +
       '<div class="kpi"><div class="k-label">' + I("receipt", "ico-sm") + ' Minggu depan</div><div class="k-val">' + rp(bill(addDays(thisMon(), 7)).total) + "</div></div>" +
       '<div class="kpi"><div class="k-label">' + I("gift", "ico-sm") + " Bayar 4 minggu</div><div class=\"k-val\">" + rp(four) + '</div><div class="k-sub">hemat ' + DISC + "%</div></div></div>" +
-      '<div class="btn-row"><button class="btn btn-primary" data-act="pay4">' + I("wallet") + " Bayar 4 minggu " + rp(four) + "</button>" + (up.length ? '<button class="btn btn-wa" data-act="payall">' + I("chat") + " Konfirmasi bayar " + up.length + " minggu</button>" : "") + "</div>" +
+      '<div class="btn-row"><button class="btn btn-primary" data-act="pay4">' + I("wallet") + " Bayar 4 minggu " + rp(four) + "</button>" + (up.length ? '<button class="btn btn-accent" data-act="payall">' + I("wallet") + " Bayar " + up.length + " minggu pakai QRIS</button>" : "") + "</div>" +
       '<div class="table-wrap"><table class="rtable"><thead><tr><th>Minggu</th><th>Rincian</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>' +
       ws.map((w) => { const b = bill(w), sk = S.skip.includes(w); return '<tr><td class="td-main" data-label="Minggu">' + Kit.date(w, { day: "numeric", month: "short", year: "numeric" }) + '</td><td data-label="Rincian">' + (sk ? "Dilewati" : b.items.map((x) => esc(x[0])).join(", ")) + '</td><td class="num" data-label="Total">' + (sk ? "-" : rp(b.total)) + '</td><td data-label="Status">' + (sk ? '<span class="badge mute">Dilewati</span>' : S.paid[w] ? '<span class="badge ok">Lunas</span>' : w > thisMon() ? '<span class="badge">Akan datang</span>' : '<span class="badge warn">Belum bayar</span>') + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
   }
@@ -180,18 +180,14 @@
     }
     if ((b = g("[data-delg]"))) { S.gedung.splice(Number(b.dataset.delg), 1); save(); return render(); }
     if (!(b = g("[data-act]"))) return;
-    const up = unpaid();
     switch (b.dataset.act) {
       case "resend": requestWa(); break;
       case "confirmed": if (confirm("Tim sudah mengonfirmasi langgananmu lewat WhatsApp?")) { S.status = "aktif"; save(); render(); } break;
       case "invite": Kit.copy(inviteText()); Kit.track("ShareInvite"); break;
       case "activate": Kit.openWa("Halo BeresKos, gedung " + S.m.kos + " (" + S.m.alamat + ") sudah " + S.gedung.length + " kamar:\n" + S.gedung.map((x) => "- " + x.kamar + " " + x.nama).join("\n") + "\nMohon diaktifkan.", "Lead", { rooms: S.gedung.length }); break;
-      case "pay4": { const v = Math.round(pk().harga * 4 * (100 - DISC) / 100); Kit.openWa("Halo BeresKos, saya ingin bayar 4 minggu sekaligus paket " + pk().nama + " (" + rp(v) + ", hemat " + DISC + "%). Kamar " + S.m.kamar + ", " + S.m.kos + ".", "Purchase", { value: v, currency: "IDR" }); break; }
-      case "payall": {
-        const v = up.reduce((s, w) => s + bill(w).total, 0);
-        Kit.openWa("Halo BeresKos, saya sudah transfer " + rp(v) + " untuk " + up.length + " minggu (" + up.map((w) => Kit.date(w, { day: "numeric", month: "short" })).join(", ") + "). Kamar " + S.m.kamar + ", " + S.m.kos + ". Bukti transfer saya kirim di chat ini.", "Purchase", { value: v, currency: "IDR" });
-        up.forEach((w) => { S.paid[w] = true; }); save(); render(); break;
-      }
+      /* Pembayaran lewat QRIS di bayar.html. Minggu yang dibayar ditandai lunas setelah pembeli konfirmasi bayar. */
+      case "pay4": location.href = "bayar.html?plan=" + encodeURIComponent(pk().id) + "&periode=4"; break;
+      case "payall": location.href = "bayar.html?tagihan=minggu"; break;
       case "stop": if (confirm("Kirim permintaan berhenti langganan ke tim?")) { Kit.openWa("Halo BeresKos, saya ingin berhenti langganan mulai minggu depan. Kamar " + S.m.kamar + ", " + S.m.kos + ".", "Cancel"); } break;
     }
   }
