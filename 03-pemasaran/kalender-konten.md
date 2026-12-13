@@ -66,7 +66,7 @@ Aturan konten yang dipakai: tanpa testimoni atau pengguna rekaan, tanpa angka pe
 
 | Minggu | Tanggal | Format | Topik | Status |
 |---|---|---|---|---|
-| 1 | Sen, 15 Des | Reels | Pesanan PO di chat sering terlewat; satu link pesanan untuk pelanggan | Rencana |
+| 1 | Kam, 11 Des | Reels | PO ramai tapi chat berantakan; satu link pesanan dengan rekap otomatis | [Tayang](https://www.instagram.com/labpemogramankelompok7/reel/DgzwE31A0E6/) |
 | 1 | Rab, 16 Des | Carousel | Batch PO: kuota, tanggal tutup, dan DP | Rencana |
 | 1 | Jum, 17 Des | Reels | Rekaman layar: pelanggan memesan lewat link | Rencana |
 | 2 | Jum, 19 Des | Carousel | Ongkir per area dihitung otomatis | Rencana |

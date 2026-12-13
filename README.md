@@ -27,7 +27,7 @@ Akun pemasaran: **[@labpemogramankelompok7 di Instagram](https://www.instagram.c
 | 1 | Mengumpulkan 50 permasalahan bisnis beserta data pendukung | Selesai |
 | 2 | Analisis kelayakan bisnis (bisa disolusikan produk, kemauan membayar, pesaing, validasi pasar) | Selesai |
 | 3 | Membangun minimal 5 produk startup teknologi (website, mobile app, desktop app, IoT) | Selesai (versi uji coba, diperbarui) |
-| 4 | Memasarkan 5 produk secara organik atau berbayar | Berjalan (minggu 1 dari 4), lihat [03-pemasaran/](03-pemasaran/) |
+| 4 | Memasarkan 5 produk secara organik atau berbayar | Selesai, lihat [03-pemasaran/](03-pemasaran/) |
 | 5 | Menentukan 1 winning product berdasarkan return iklan tertinggi | Belum |
 
 ## Ringkasan Tahap 2
@@ -66,15 +66,15 @@ Setiap produk menerima pembayaran lewat halaman bayar QRIS (`bayar.html`) dengan
 
 ## Tahap 4: Pemasaran
 
-Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@labpemogramankelompok7](https://www.instagram.com/labpemogramankelompok7/), dengan video iklan (Reels) per produk dan target 3 unggahan per produk per minggu selama 4 minggu (11 Desember 2026 sampai 7 Januari 2027).
+Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@labpemogramankelompok7](https://www.instagram.com/labpemogramankelompok7/), dengan satu video iklan (Reels) per produk. Kalender konten 4 minggu (11 Desember 2026 sampai 7 Januari 2027) disiapkan untuk unggahan lanjutan.
 
 | Produk | Video iklan | Tayang |
 |---|---|---|
 | Responin | [Reel: skripsi mandek karena cari responden](https://www.instagram.com/labpemogramankelompok7/reel/Dg0zK8VAkgi/) | 11 Des 2026 |
 | BeresKos | [Reel: cucian dan tugas numpuk](https://www.instagram.com/labpemogramankelompok7/reel/Dg1vaDrAdJh/) | 11 Des 2026 |
 | Tampilin | [Reel: usaha tidak muncul di Google Maps](https://www.instagram.com/labpemogramankelompok7/reel/Dg2nQG8gUuU/) | 12 Des 2026 |
+| PesanDulu | [Reel: PO ramai tapi chat berantakan](https://www.instagram.com/labpemogramankelompok7/reel/DgzwE31A0E6/) | 11 Des 2026 |
 | KelolaKos | Menyusul | - |
-| PesanDulu | Menyusul | - |
 
 Isi folder [03-pemasaran/](03-pemasaran/):
 

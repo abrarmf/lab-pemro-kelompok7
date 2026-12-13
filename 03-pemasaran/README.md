@@ -1,6 +1,8 @@
 # Tahap 4: Pemasaran
 
-Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@labpemogramankelompok7](https://www.instagram.com/labpemogramankelompok7/). Konten utamanya berupa video iklan (Reels) per produk, didukung carousel dan story sesuai [kalender konten 4 minggu](kalender-konten.md).
+Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@labpemogramankelompok7](https://www.instagram.com/labpemogramankelompok7/). Konten utamanya berupa satu video iklan (Reels) per produk. Unggahan lanjutan berupa carousel dan story disiapkan di [kalender konten 4 minggu](kalender-konten.md).
+
+Status: **selesai**.
 
 | Berkas | Isi |
 |---|---|
@@ -16,13 +18,14 @@ Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@la
 | Responin | 11 Des 2026 | Skripsi mandek karena cari responden; Responin mempertemukan peneliti dan responden sesuai kriteria | Komen A (peneliti) atau B (responden), coba web | [Reel](https://www.instagram.com/labpemogramankelompok7/reel/Dg0zK8VAkgi/) |
 | BeresKos | 11 Des 2026 | Cucian dan tugas numpuk; jemput dan antar cucian sesuai jadwal, mulai Rp35.000 per minggu | Pesan sekarang lewat tautan | [Reel](https://www.instagram.com/labpemogramankelompok7/reel/Dg1vaDrAdJh/) |
 | Tampilin | 12 Des 2026 | Usaha tidak muncul di Google Maps; cek skor digital usaha dan langkah perbaikannya | Cek skor digital gratis | [Reel](https://www.instagram.com/labpemogramankelompok7/reel/Dg2nQG8gUuU/) |
+| PesanDulu | 11 Des 2026 | PO ramai tapi chat berantakan; satu link pesanan dengan rekap otomatis (daftar masak, status bayar, rute antar) | Coba gratis lewat tautan | [Reel](https://www.instagram.com/labpemogramankelompok7/reel/DgzwE31A0E6/) |
 | KelolaKos | - | Belum tayang | - | - |
-| PesanDulu | - | Belum tayang | - | - |
 
 <p>
   <img src="konten/iklan-responin.jpg" width="200" alt="Sampul iklan Responin">
   <img src="konten/iklan-bereskos.jpg" width="200" alt="Sampul iklan BeresKos">
   <img src="konten/iklan-tampilin.jpg" width="200" alt="Sampul iklan Tampilin">
+  <img src="konten/iklan-pesandulu.jpg" width="200" alt="Sampul iklan PesanDulu">
 </p>
 
 ## Halaman produk siap menerima pembelian
@@ -37,9 +40,9 @@ Setiap produk punya landing page di Cloudflare Pages dengan harga yang tercantum
 | PesanDulu | Pro, Bisnis | Rp29.000 dan Rp79.000 per bulan |
 | BeresKos | Hemat, Reguler, Plus (1 atau 4 minggu), tagihan mingguan | Rp35.000, Rp50.000, Rp75.000 per minggu |
 
-## Pekerjaan berikutnya
+## Lanjutan setelah Tahap 4
 
-- [ ] Tayangkan video iklan KelolaKos dan PesanDulu.
+- [ ] Tayangkan video iklan KelolaKos.
 - [ ] Penuhi 3 unggahan per produk per minggu sesuai kalender.
 - [ ] Ubah akun ke mode profesional dan simpan tangkapan layar Insights tiap minggu.
 - [ ] Ganti tautan di caption dan bio ke alamat Cloudflare dengan parameter UTM.
