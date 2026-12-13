@@ -8,7 +8,9 @@ Seluruh progres ditulis dan diperbarui di Google Docs:
 
 **[Project Lab Pemrograman Kelompok 7 (Google Docs)](https://docs.google.com/document/d/16aSvFR3YMYhze5wWnqOkAYhEtFiXd0POj03iUIaPNCU/edit?usp=sharing)**
 
-Tahap 1 ada di tab "Tab 1", Tahap 2 di tab "Tahap 2", dan Tahap 3 di tab "Tahap 3".
+Tahap 1 ada di tab "Tab 1", Tahap 2 di tab "Tahap 2", Tahap 3 di tab "Tahap 3", dan Tahap 4 di tab "Tahap 4".
+
+Akun pemasaran: **[@labpemogramankelompok7 di Instagram](https://www.instagram.com/labpemogramankelompok7/)**
 
 ## Anggota
 
@@ -25,7 +27,7 @@ Tahap 1 ada di tab "Tab 1", Tahap 2 di tab "Tahap 2", dan Tahap 3 di tab "Tahap 
 | 1 | Mengumpulkan 50 permasalahan bisnis beserta data pendukung | Selesai |
 | 2 | Analisis kelayakan bisnis (bisa disolusikan produk, kemauan membayar, pesaing, validasi pasar) | Selesai |
 | 3 | Membangun minimal 5 produk startup teknologi (website, mobile app, desktop app, IoT) | Selesai (versi uji coba, diperbarui) |
-| 4 | Memasarkan 5 produk secara organik atau berbayar | Belum |
+| 4 | Memasarkan 5 produk secara organik atau berbayar | Berjalan (minggu 1 dari 4), lihat [03-pemasaran/](03-pemasaran/) |
 | 5 | Menentukan 1 winning product berdasarkan return iklan tertinggi | Belum |
 
 ## Ringkasan Tahap 2
@@ -60,14 +62,38 @@ Halaman utama semua produk: **https://lab-pemro-kelompok7.pages.dev/** (di-hosti
 | PesanDulu | Pre-order katering dan PO (no. 7) | Batch PO dengan kuota, tanggal tutup, dan DP; link pesanan dengan ongkir per area; impor dari chat; pembayaran DP/lunas; daftar masak; rute antar; data pelanggan; paket Pro | [Buka](https://pesandulu-kelompok7-esq.pages.dev/) |
 | BeresKos | Laundry dan bersih kamar kos (no. 46) | Paket Hemat/Reguler/Plus, jadwal mingguan, catat berat cucian, tambahan setrika dan ekspres, tagihan mingguan, lewati minggu, kumpulkan kamar segedung dengan kode undangan | [Buka](https://bereskos-kelompok7.pages.dev/) |
 
-Sebelum Tahap 4, isi nomor WhatsApp tim, Meta Pixel, dan Google Analytics di `config.js` tiap produk. Panduannya ada di [products/README.md](products/README.md).
+Setiap produk menerima pembayaran lewat halaman bayar QRIS (`bayar.html`) dengan hitung mundur 15 menit dan kode unik. Nomor WhatsApp tim, Meta Pixel, dan Google Analytics diatur di `config.js` tiap produk; panduannya ada di [products/README.md](products/README.md).
+
+## Tahap 4: Pemasaran
+
+Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@labpemogramankelompok7](https://www.instagram.com/labpemogramankelompok7/), dengan video iklan (Reels) per produk dan target 3 unggahan per produk per minggu selama 4 minggu (11 Desember 2026 sampai 7 Januari 2027).
+
+| Produk | Video iklan | Tayang |
+|---|---|---|
+| Responin | [Reel: skripsi mandek karena cari responden](https://www.instagram.com/labpemogramankelompok7/reel/Dg0zK8VAkgi/) | 11 Des 2026 |
+| BeresKos | [Reel: cucian dan tugas numpuk](https://www.instagram.com/labpemogramankelompok7/reel/Dg1vaDrAdJh/) | 11 Des 2026 |
+| Tampilin | [Reel: usaha tidak muncul di Google Maps](https://www.instagram.com/labpemogramankelompok7/reel/Dg2nQG8gUuU/) | 12 Des 2026 |
+| KelolaKos | Menyusul | - |
+| PesanDulu | Menyusul | - |
+
+Isi folder [03-pemasaran/](03-pemasaran/):
+
+- [akun.md](03-pemasaran/akun.md): akun media sosial dan tautan tiap produk
+- [kalender-konten.md](03-pemasaran/kalender-konten.md): rencana konten 4 minggu dengan status tayang
+- [metrik/](03-pemasaran/metrik/): lembar metrik mingguan (CSV) dan tangkapan layar statistik
+- [konten/](03-pemasaran/konten/): sampul video iklan
+
+Pemenang di Tahap 5 dihitung dari pembayaran terverifikasi per produk. Setiap pembayaran QRIS punya nomor pesanan dan kode unik 3 digit, sehingga bisa dicocokkan dengan riwayat transaksi tanpa menyimpan data pembeli di repo.
 
 ## Struktur Repositori
 
 ```
 index.html        halaman utama yang menautkan kelima produk
+03-pemasaran/     akun, kalender konten, metrik mingguan, dan materi iklan Tahap 4
+deploy-cloudflare.sh  deploy kelima produk dan halaman utama ke Cloudflare Pages
 products/
-  _shared/        komponen bersama (base.css: tata letak HP/tablet/PC, kit.js: validasi, ikon, pelacakan)
+  _shared/        komponen bersama (base.css: tata letak HP/tablet/PC, kit.js: validasi, ikon, pelacakan,
+                  qris/: halaman bayar QRIS dengan hitung mundur)
   responin/       bank responden skripsi
   kelolakos/      manajemen kos
   tampilin/       pendamping digital UMKM

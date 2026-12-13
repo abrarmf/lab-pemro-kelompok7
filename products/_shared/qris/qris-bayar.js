@@ -142,6 +142,7 @@
       '<div class="field"><label for="b-catatan">Catatan untuk tim <span class="muted">(opsional)</span></label><textarea id="b-catatan" name="catatan" maxlength="200" rows="2" placeholder="' + esc(F.catatanPh || "") + '"></textarea></div>' +
       '<button class="btn btn-primary btn-lg btn-block" type="submit">' + I("lock") + ' Lanjut bayar <span data-total-btn></span></button>' +
       '<p class="small muted center pay-fine">Dengan melanjutkan, kamu setuju pesanan diproses setelah pembayaran diverifikasi tim.</p>' +
+      '<p class="small muted pay-privacy">' + I("shield", "ico-sm") + '<span><b>Data kamu.</b> Nama, ' + esc(F.usaha.label.toLowerCase()) + ', dan nomor WhatsApp dipakai untuk memproses dan mengabari pesanan ini, dilihat oleh tim ' + esc(B.produk) + ' (Kelompok 7 Lab Pemrograman) dan dosen, dan dihapus paling lambat akhir semester. Bila ' + esc(B.produk) + ' tidak dilanjutkan, pembayaranmu dikembalikan penuh.</span></p>' +
       '</form>' +
       '<aside class="card pay-summary" aria-label="Ringkasan pesanan"><h3>Ringkasan</h3>' +
       '<div class="sum-plan"><span class="sum-ico">' + I(B.ikon) + '</span><div><b id="sum-nama"></b><div class="small muted" id="sum-desc"></div></div></div>' +

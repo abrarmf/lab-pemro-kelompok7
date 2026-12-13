@@ -35,6 +35,8 @@
 .pay-form { padding: 24px; display: grid; gap: 14px; }
 .pay-sub { margin: 8px 0 0; font-size: 1.05rem; }
 .pay-fine { margin: 0; }
+.pay-privacy { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-alt); line-height: 1.5; }
+.pay-privacy .ico { flex: none; margin-top: 3px; color: var(--accent); }
 .pay-pick { border: 0; padding: 0; margin: 0; min-width: 0; }
 .pay-pick legend { font-weight: 800; font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 10px; padding: 0; }
 .plan-opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }

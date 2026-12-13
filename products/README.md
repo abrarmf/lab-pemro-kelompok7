@@ -9,7 +9,9 @@ Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun da
 | `tampilin/` | Tampilin, pendamping digital UMKM | 1 | `index.html`, `app.html` |
 | `pesandulu/` | PesanDulu, aplikasi pre-order | 7 | `index.html`, `app.html` (penjual), `order.html` (pelanggan) |
 | `bereskos/` | BeresKos, langganan laundry dan bersih kamar | 46 | `index.html`, `app.html` (jadwal penghuni) |
-| `_shared/` | Komponen bersama | - | `base.css`, `kit.js` |
+| `_shared/` | Komponen bersama | - | `base.css`, `kit.js`, `qris/` (halaman bayar QRIS) |
+
+Setiap produk juga punya `bayar.html` untuk pembayaran QRIS. Isi paket dan teksnya diatur di `bayar.js` masing-masing produk, sedangkan QR, hitung mundur, dan langkah verifikasinya ada di `_shared/qris/qris-bayar.js`.
 
 ## Tampilan HP, tablet, dan PC
 
@@ -40,7 +42,7 @@ Semua form memakai `Kit.form` di `_shared/kit.js`. Aturannya ditulis sebagai atr
 
 Pesan galat muncul tepat di bawah isian, dalam bahasa Indonesia.
 
-## Sebelum dipasarkan (Tahap 4)
+## Pengaturan pemasaran (Tahap 4)
 
 Setiap produk punya `config.js`. Isi tiga hal ini:
 
@@ -71,7 +73,7 @@ Lalu buka `http://localhost:8000/`.
 ## Catatan versi uji coba
 
 - Data pengguna disimpan di `localStorage` browser masing-masing, belum ada server atau database.
-- Responin dan BeresKos memakai pendekatan concierge: permintaan pengguna dikirim ke tim lewat WhatsApp dan dijalankan manual oleh tim selama masa uji coba.
+- Responin dan BeresKos memakai pendekatan concierge: survei berbayar dan langganan dijalankan manual oleh tim selama masa uji coba, dengan pembayaran lewat QRIS dan konfirmasi lewat WhatsApp.
 - KelolaKos, Tampilin, dan PesanDulu sudah bisa dipakai penuh oleh satu pengguna di satu perangkat. KelolaKos menyediakan cadangan data ke file JSON.
 - Semua harga ada di `config.js` tiap produk dan masih **harga usulan**. Ubah di sana bila kelompok memutuskan lain; halaman landing dan aplikasi ikut berubah.
   - Responin: Rp500 per responden, +Rp100 per kategori filter, kilat +25%, diskon 10% (200+) dan 15% (400+). Paket Hemat 50, Cepat 100, Skripsi Pro 200 responden.
@@ -79,5 +81,6 @@ Lalu buka `http://localhost:8000/`.
   - Tampilin: mandiri gratis; Setup Google Maps Rp99.000 sekali; Paket Tampil Rp249.000 dan Paket Laris Rp499.000 per bulan.
   - PesanDulu: Gratis (1 batch aktif, 30 pesanan per bulan, 8 menu); Pro Rp29.000 dan Bisnis Rp79.000 per bulan.
   - BeresKos: Hemat Rp35.000, Reguler Rp50.000, Plus Rp75.000 per minggu; tambahan setrika, ekspres, dan kelebihan berat.
-- Uji coba Pro (KelolaKos, PesanDulu) dicatat di browser. Pembayaran langganan tetap lewat WhatsApp tim, dan setiap tombol bayar mengirim event `InitiateCheckout` beserta nilainya untuk perhitungan ROAS.
+- Uji coba Pro (KelolaKos, PesanDulu) dicatat di browser. Pembayaran paket dan tagihan lewat halaman bayar QRIS: QR sudah berisi nominal, berlaku 15 menit, dan diberi kode unik 3 digit supaya tim bisa mencocokkan pembayaran di riwayat transaksi. Setiap tombol bayar mengirim event `InitiateCheckout` dan `Purchase` beserta nilainya untuk perhitungan ROAS.
+- Halaman bayar memuat pemberitahuan data (data apa, untuk apa, siapa yang melihat, kapan dihapus) dan janji pengembalian uang bila produk tidak dilanjutkan.
 - Kuota laundry dan minimal 5 kamar per gedung BeresKos masih asumsi di `config.js`.
