@@ -84,8 +84,10 @@
   const nextTask = () => TASKS.find((t) => !S.done[t.k]);
 
   function orderSvc(key, ctx) {
-    const s = L[key];
-    Kit.openWa("Halo Tampilin, saya ingin memesan " + s.nama + " (" + rp(s.harga) + "/" + s.satuan + ")" + (ctx ? " untuk langkah \"" + ctx + "\"" : "") + ".\n\nNama usaha: " + S.usaha.nama + "\nKota: " + S.usaha.kota + "\nSkor digital saat ini: " + score() + "/100", "InitiateCheckout", { plan: s.nama, value: s.harga, currency: "IDR" });
+    /* Pemesanan dibayar lewat halaman QRIS (bayar.html). Konteks langkah dan skor ikut jadi catatan untuk tim. */
+    const catatan = (ctx ? "Untuk langkah \"" + ctx + "\". " : "") + "Kota " + S.usaha.kota + ", skor digital " + score() + "/100.";
+    Kit.track("ClickCTA", { cta: "bayar-" + key, plan: L[key].nama });
+    location.href = "bayar.html?plan=" + encodeURIComponent(key) + "&catatan=" + encodeURIComponent(catatan.slice(0, 200));
   }
 
   /* ---------- Onboarding: profil lalu kuis ---------- */
@@ -321,8 +323,8 @@
     const items = [["setup", "pin", ["Daftar dan bantu verifikasi Google Maps", "Deskripsi, jam buka, kategori", "Unggah 10 foto pertama", "QR minta ulasan siap cetak"]],
       ["tampil", "insta", ["12 konten Instagram per bulan", "Balas ulasan Google", "Perbarui foto dan promo di Maps", "Laporan bulanan"]],
       ["laris", "megaphone", ["Semua isi Paket Tampil", "Setup dan kelola iklan Meta", "Toko di marketplace", "Laporan mingguan"]]];
-    view().innerHTML = '<div class="view-head"><div><h2>Serahkan ke tim Tampilin</h2><p>Kamu fokus jualan, kami yang mengurus tampilannya. Pembayaran lewat WhatsApp.</p></div></div><div class="plans">' +
-      items.map((x, i) => '<div class="card plan' + (i === 1 ? " featured" : "") + '">' + I(x[1], "ico-lg") + "<h3 style=\"margin-top:10px\">" + esc(L[x[0]].nama) + '</h3><div class="price">' + rp(L[x[0]].harga) + "<small>/" + esc(L[x[0]].satuan) + '</small></div><ul class="check-list">' + x[2].map((li) => "<li>" + I("check") + esc(li) + "</li>").join("") + '</ul><button class="btn ' + (i === 1 ? "btn-primary" : "btn-ghost") + ' btn-block" data-svc="' + x[0] + '">Pesan lewat WhatsApp</button></div>').join("") + "</div>";
+    view().innerHTML = '<div class="view-head"><div><h2>Serahkan ke tim Tampilin</h2><p>Kamu fokus jualan, kami yang mengurus tampilannya. Bayar instan pakai QRIS.</p></div></div><div class="plans">' +
+      items.map((x, i) => '<div class="card plan' + (i === 1 ? " featured" : "") + '">' + I(x[1], "ico-lg") + "<h3 style=\"margin-top:10px\">" + esc(L[x[0]].nama) + '</h3><div class="price">' + rp(L[x[0]].harga) + "<small>/" + esc(L[x[0]].satuan) + '</small></div><ul class="check-list">' + x[2].map((li) => "<li>" + I("check") + esc(li) + "</li>").join("") + '</ul><button class="btn ' + (i === 1 ? "btn-primary" : "btn-ghost") + ' btn-block" data-svc="' + x[0] + '">Pesan dan bayar QRIS</button></div>').join("") + "</div>";
   }
 
   /* ---------- Aksi ---------- */

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bayar dengan QRIS · Tampilin</title>
+  <meta name="description" content="Bayar paket Tampilin dengan QRIS dari semua e-wallet dan m-banking.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#db2777">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Public+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bayar.css">
+</head>
+<body class="pay-body">
+  <nav class="nav">
+    <div class="container">
+      <a class="logo" href="./"><span class="logo-mark" data-icon="sparkle"></span>Tampilin</a>
+      <span class="pay-secure"><span data-icon="lock"></span><span>Pembayaran QRIS</span></span>
+    </div>
+  </nav>
+
+  <!-- Bilah sisa waktu yang menempel di atas layar HP saat QR tampil -->
+  <div class="pay-sticky hidden" id="sticky" aria-hidden="true">
+    <span><span data-icon="clock"></span> Sisa <b class="mono" data-timer>15:00</b></span>
+    <b class="mono" data-total>Rp0</b>
+  </div>
+
+  <main class="container pay-main">
+    <ol class="steps pay-steps" id="steps">
+      <li class="on">Paket &amp; data</li>
+      <li>Bayar QRIS</li>
+      <li>Verifikasi</li>
+    </ol>
+
+    <!-- LANGKAH 1: pilih paket dan isi data -->
+    <section id="s-data" class="hidden">
+      <header class="pay-head">
+        <span class="eyebrow">Checkout</span>
+        <h1>Pilih paket, lalu bayar pakai <span class="mark">QRIS</span></h1>
+        <p class="muted">Satu kode untuk semua e-wallet dan m-banking. Tanpa daftar akun.</p>
+      </header>
+
+      <div class="pay-grid">
+        <form id="f-data" class="card pay-form" novalidate>
+          <fieldset class="plan-pick">
+            <legend>Paket</legend>
+            <div class="plan-opts" id="plan-opts"></div>
+          </fieldset>
+
+          <h3 class="pay-sub">Data pemesan</h3>
+          <div class="field-row">
+            <div class="field"><label for="b-nama">Nama kamu</label><input id="b-nama" name="nama" data-type="name" required minlength="3" maxlength="40" autocomplete="name" placeholder="Rina Lestari"></div>
+            <div class="field"><label for="b-usaha">Nama usaha</label><input id="b-usaha" name="usaha" required minlength="3" maxlength="40" autocomplete="organization" placeholder="Bakso Pak Darmo"></div>
+          </div>
+          <div class="field"><label for="b-wa">Nomor WhatsApp</label><input id="b-wa" name="wa" data-type="phone" required autocomplete="tel" inputmode="tel" placeholder="0812xxxxxxxx"><span class="small muted">Tim mengabari status pembayaran dan mulai kerja lewat nomor ini.</span></div>
+          <div class="field"><label for="b-catatan">Catatan untuk tim <span class="muted">(opsional)</span></label><textarea id="b-catatan" name="catatan" maxlength="200" rows="2" placeholder="Contoh: lokasi usaha belum ada di Google Maps"></textarea></div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit"><span data-icon="lock"></span> Lanjut bayar <span data-total-btn></span></button>
+          <p class="small muted center pay-fine">Dengan melanjutkan, kamu setuju paket mulai dikerjakan setelah pembayaran diverifikasi tim.</p>
+        </form>
+
+        <aside class="card pay-summary" aria-label="Ringkasan pesanan">
+          <h3>Ringkasan</h3>
+          <div class="sum-plan">
+            <span class="sum-ico" data-icon="sparkle"></span>
+            <div><b id="sum-nama">Paket Tampil</b><div class="small muted" id="sum-desc"></div></div>
+          </div>
+          <ul class="sum-feat check-list" id="sum-feat"></ul>
+          <dl class="sum-rows">
+            <div><dt>Harga</dt><dd id="sum-harga">Rp0</dd></div>
+            <div><dt>Tagihan</dt><dd id="sum-siklus">Bulanan</dd></div>
+            <div><dt>Kode unik</dt><dd class="muted">dibuat di langkah bayar</dd></div>
+          </dl>
+          <div class="sum-pay"><span data-icon="shield"></span><span>Bayar dari DANA, GoPay, OVO, ShopeePay, LinkAja, atau m-banking apa pun yang berlogo QRIS.</span></div>
+          <a class="small sum-wa" href="#" data-ask><span data-icon="chat"></span> Tanya dulu lewat WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2: QRIS dan hitung mundur -->
+    <section id="s-pay" class="hidden">
+      <div class="pay-grid pay-grid-qr">
+        <div class="qr-col">
+          <article class="qris-ticket" aria-label="Kode QRIS">
+            <header class="qt-head">
+              <span class="qt-logo">QRIS</span>
+              <span class="qt-std">QR Code Standar<br>Pembayaran Nasional</span>
+              <span class="qt-gpn">GPN</span>
+            </header>
+            <div class="qt-merchant">
+              <b id="qt-merchant">AbrarMF</b>
+              <span class="mono">NMID: <span id="qt-nmid"></span></span>
+              <span class="mono" id="qt-term">A01</span>
+            </div>
+            <div class="qt-frame" id="qt-frame">
+              <canvas id="qr" width="560" height="560" role="img" aria-label="Kode QR pembayaran"></canvas>
+              <img id="qr-static" class="hidden" alt="QRIS statis AbrarMF" width="560" height="560">
+              <span class="qt-scan" aria-hidden="true"></span>
+              <i class="qt-c tl"></i><i class="qt-c tr"></i><i class="qt-c bl"></i><i class="qt-c br"></i>
+              <div class="qt-expired hidden" id="qt-expired">
+                <span data-icon="clock" class="ico-lg"></span>
+                <b>Waktu habis</b>
+                <span class="small">Kode unik sudah tidak berlaku.</span>
+                <button class="btn btn-primary" type="button" data-act="renew"><span data-icon="refresh"></span> Buat QR baru</button>
+              </div>
+            </div>
+            <div class="qt-amount" id="qt-amount-wrap">
+              <span class="small">Nominal sudah ada di QR</span>
+              <b class="mono" data-total>Rp0</b>
+            </div>
+            <footer class="qt-foot">SATU QRIS UNTUK SEMUA</footer>
+          </article>
+
+          <div class="qr-actions">
+            <button class="btn btn-ghost" type="button" data-act="save"><span data-icon="download"></span> Simpan QR</button>
+            <button class="btn btn-ghost" type="button" data-act="static" aria-pressed="false"><span data-icon="eye"></span> <span data-static-label>Pakai QRIS statis</span></button>
+          </div>
+          <p class="small muted center qr-hint" id="static-hint">QR di atas sudah berisi nominal. Kalau aplikasimu menolak, pakai QRIS statis lalu ketik nominalnya sendiri.</p>
+          <p class="small center"><a id="poster-link" href="#" target="_blank" rel="noopener">Lihat poster QRIS asli</a></p>
+        </div>
+
+        <div class="card pay-panel">
+          <div class="pp-top">
+            <div>
+              <span class="small muted">No. pesanan</span>
+              <button class="ref-btn mono" type="button" data-act="copy-ref" title="Salin nomor pesanan"><span id="ref">TMP-000000-0000</span> <span data-icon="copy" class="ico-sm"></span></button>
+            </div>
+            <span class="badge warn" id="pay-badge">Menunggu pembayaran</span>
+          </div>
+
+          <div class="timer" id="timer" data-state="ok">
+            <div class="timer-row">
+              <span class="timer-label"><span data-icon="clock"></span> Selesaikan dalam</span>
+              <b class="timer-val mono" data-timer>15:00</b>
+            </div>
+            <div class="timer-bar" role="progressbar" aria-label="Sisa waktu pembayaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="timer-fill"></i></div>
+            <span class="small timer-until" id="timer-until"></span>
+            <span class="sr-only" aria-live="polite" id="timer-live"></span>
+          </div>
+
+          <dl class="sum-rows pp-rows">
+            <div><dt>Paket</dt><dd id="pp-paket">-</dd></div>
+            <div><dt>Tagihan</dt><dd id="pp-siklus">-</dd></div>
+            <div><dt>Atas nama</dt><dd id="pp-usaha">-</dd></div>
+            <div><dt>Merchant QRIS</dt><dd id="pp-merchant">-</dd></div>
+            <div><dt>Harga paket</dt><dd id="pp-harga">-</dd></div>
+            <div id="pp-kode-row"><dt>Kode unik <button class="tip" type="button" data-act="tip-kode" aria-label="Apa itu kode unik?"><span data-icon="info" class="ico-sm"></span></button></dt><dd id="pp-kode">-</dd></div>
+          </dl>
+
+          <div class="pp-total">
+            <span>Total bayar</span>
+            <button class="total-btn" type="button" data-act="copy-total" title="Salin nominal"><b class="mono" data-total>Rp0</b><span data-icon="copy" class="ico-sm"></span></button>
+          </div>
+
+          <div class="how">
+            <div class="seg how-tabs" role="tablist">
+              <button type="button" role="tab" data-how="lain" aria-selected="true">Scan dari HP lain</button>
+              <button type="button" role="tab" data-how="ini" aria-selected="false">Bayar di HP ini</button>
+            </div>
+            <ol class="how-list" id="how-lain">
+              <li>Buka aplikasi e-wallet atau m-banking berlogo <b>QRIS</b>.</li>
+              <li>Pilih <b>Scan / Bayar</b>, arahkan kamera ke QR.</li>
+              <li>Pastikan nama merchant <b data-merchant>AbrarMF</b> dan nominal <b data-total>Rp0</b>.</li>
+              <li>Selesaikan pembayaran, lalu tekan <b>Saya sudah bayar</b>.</li>
+            </ol>
+            <ol class="how-list hidden" id="how-ini">
+              <li>Tekan <b>Simpan QR</b>. Gambar tersimpan di galeri atau unduhan.</li>
+              <li>Buka e-wallet atau m-banking, pilih <b>Scan</b>, lalu ikon <b>galeri</b>.</li>
+              <li>Pilih gambar QR tadi. Cek merchant <b data-merchant>AbrarMF</b> dan nominal <b data-total>Rp0</b>.</li>
+              <li>Selesaikan pembayaran, lalu kembali ke sini dan tekan <b>Saya sudah bayar</b>.</li>
+            </ol>
+            <ul class="apps" aria-label="Aplikasi yang bisa dipakai">
+              <li>DANA</li><li>GoPay</li><li>OVO</li><li>ShopeePay</li><li>LinkAja</li><li>m-Banking</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="button" data-act="paid"><span data-icon="check"></span> Saya sudah bayar</button>
+          <button class="btn btn-ghost btn-block pp-cancel" type="button" data-act="cancel">Batalkan pembayaran</button>
+          <p class="small muted pp-note"><span data-icon="shield" class="ico-sm"></span> Pembayaran dicek tim lewat riwayat transaksi QRIS, lalu paket langsung dikerjakan. Kami kabari lewat WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: menunggu verifikasi -->
+    <section id="s-done" class="hidden">
+      <div class="done-card card">
+        <div class="done-ico"><span data-icon="clock" class="ico-lg"></span></div>
+        <span class="sticker cyan">Menunggu verifikasi</span>
+        <h1>Terima kasih, <span id="d-nama">kak</span>!</h1>
+        <p class="muted">Tim sedang mencocokkan pembayaranmu. Kirim bukti bayar lewat WhatsApp supaya lebih cepat diproses.</p>
+
+        <ol class="timeline">
+          <li class="done"><b>Pesanan dibuat</b><span class="small muted" id="d-t-buat"></span></li>
+          <li class="done"><b>Kamu konfirmasi sudah bayar</b><span class="small muted" id="d-t-bayar"></span></li>
+          <li class="on"><b>Tim memverifikasi pembayaran</b><span class="small muted">Dikabari lewat WhatsApp <span id="d-wa"></span></span></li>
+          <li><b><span id="d-paket">Paket</span> mulai dikerjakan</b><span class="small muted">Setelah pembayaran cocok</span></li>
+        </ol>
+
+        <dl class="sum-rows done-rows">
+          <div><dt>No. pesanan</dt><dd class="mono" id="d-ref"></dd></div>
+          <div><dt>Usaha</dt><dd id="d-usaha"></dd></div>
+          <div><dt>Total dibayar</dt><dd class="mono" id="d-total"></dd></div>
+        </dl>
+
+        <div class="btn-row done-actions">
+          <button class="btn btn-wa btn-lg" type="button" data-act="proof"><span data-icon="chat"></span> Kirim bukti bayar</button>
+          <a class="btn btn-ghost btn-lg" href="app.html">Buka Tampilin</a>
+        </div>
+        <button class="linkish small" type="button" data-act="new">Buat pesanan lain</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" style="border-top:2px solid var(--ink)"><div class="container"><span>© <span data-year></span> Tampilin · Kelompok 7 Lab Pemrograman</span><a href="./">Kembali ke Tampilin</a></div></footer>
+
+  <script src="config.js"></script>
+  <script src="../_shared/kit.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="bayar.js"></script>
+</body>
+</html>

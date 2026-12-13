@@ -81,7 +81,7 @@
 
   <section class="section" id="harga">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Harga</span><h2>Kerjakan sendiri gratis, atau serahkan ke tim</h2><p class="muted">Paket dibantu tim dikerjakan oleh tim Tampilin dan dibayar lewat WhatsApp.</p></div>
+      <div class="section-head"><span class="eyebrow">Harga</span><h2>Kerjakan sendiri gratis, atau serahkan ke tim</h2><p class="muted">Paket dibantu tim dikerjakan oleh tim Tampilin. Bayar instan dengan QRIS dari e-wallet atau m-banking apa pun.</p></div>
       <div class="plans four">
         <div class="card plan"><h3>Mandiri</h3><div class="price">Rp0</div><p class="muted small">Semua alat, kerjakan sendiri.</p>
           <ul class="check-list"><li><span data-icon="check"></span>Skor dan rencana langkah</li><li><span data-icon="check"></span>Teks profil dan bio</li><li><span data-icon="check"></span>Kalender konten 30 hari</li><li><span data-icon="check"></span>Halaman link usaha</li></ul>
@@ -129,7 +129,8 @@
       Kit.$$("[data-svc]").forEach(function (b) {
         b.addEventListener("click", function () {
           var s = L[b.dataset.svc]; if (!s) return;
-          Kit.openWa("Halo Tampilin, saya tertarik " + s.nama + " (" + Kit.rp(s.harga) + "/" + s.satuan + ") untuk usaha saya.", "InitiateCheckout", { plan: s.nama, value: s.harga, currency: "IDR" });
+          Kit.track("ClickCTA", { cta: "bayar-" + b.dataset.svc, plan: s.nama });
+          location.href = "bayar.html?plan=" + encodeURIComponent(b.dataset.svc);
         });
       });
       Kit.$$("[data-track]").forEach(function (a) { a.addEventListener("click", function () { Kit.track("ClickCTA", { cta: a.dataset.track }); }); });
