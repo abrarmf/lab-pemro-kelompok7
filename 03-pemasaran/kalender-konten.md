@@ -32,7 +32,7 @@ Aturan konten yang dipakai: tanpa testimoni atau pengguna rekaan, tanpa angka pe
 
 | Minggu | Tanggal | Format | Topik | Status |
 |---|---|---|---|---|
-| 1 | Sen, 15 Des | Reels | Masih mencatat sewa kos di buku? Denah kamar berwarna di KelolaKos | Rencana |
+| 1 | Sab, 13 Des | Reels | Urus kos lebih mudah: data penghuni, pembayaran, dan kamar dalam satu platform | [Tayang](https://www.instagram.com/labpemogramankelompok7/reel/Dg4vGFDAWOb/) |
 | 1 | Rab, 16 Des | Carousel | Tagihan bulanan dan denda harian dihitung otomatis | Rencana |
 | 1 | Jum, 17 Des | Reels | Rekaman layar: coba dengan data contoh | Rencana |
 | 2 | Jum, 19 Des | Carousel | Gratis sampai 5 kamar, Pro Rp5.000 per kamar | Rencana |

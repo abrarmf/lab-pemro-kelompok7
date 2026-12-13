@@ -74,7 +74,7 @@ Kelima produk dipasarkan secara organik lewat satu akun Instagram kelompok, [@la
 | BeresKos | [Reel: cucian dan tugas numpuk](https://www.instagram.com/labpemogramankelompok7/reel/Dg1vaDrAdJh/) | 11 Des 2026 |
 | Tampilin | [Reel: usaha tidak muncul di Google Maps](https://www.instagram.com/labpemogramankelompok7/reel/Dg2nQG8gUuU/) | 12 Des 2026 |
 | PesanDulu | [Reel: PO ramai tapi chat berantakan](https://www.instagram.com/labpemogramankelompok7/reel/DgzwE31A0E6/) | 11 Des 2026 |
-| KelolaKos | Menyusul | - |
+| KelolaKos | [Reel: urus kos jadi lebih mudah](https://www.instagram.com/labpemogramankelompok7/reel/Dg4vGFDAWOb/) | 13 Des 2026 |
 
 Isi folder [03-pemasaran/](03-pemasaran/):
 

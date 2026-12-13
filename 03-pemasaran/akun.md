@@ -18,7 +18,7 @@ Halaman utama yang menautkan kelima produk: https://lab-pemro-kelompok7.pages.de
 
 - [ ] Akun memakai mode profesional atau kreator, supaya statistik (Insights) tersedia sebagai bukti metrik.
 - [ ] Tautan https://lab-pemro-kelompok7.pages.dev/ dipasang di bio.
-- [ ] Tautan di caption reel diarahkan ke alamat Cloudflare di atas. Reel yang sudah tayang masih menautkan alamat lama: GitHub Pages (Responin), Google Sites (BeresKos, Tampilin), dan versi pratinjau lama `72be15fd.pesandulu-kelompok7.pages.dev` (PesanDulu). Alamat lama itu masih bisa dibuka, tetapi pembayaran QRIS dan pelacakan UTM hanya ada di alamat Cloudflare.
+- [ ] Tautan di caption reel diarahkan ke alamat Cloudflare di atas. Reel yang sudah tayang masih menautkan alamat lama: GitHub Pages (Responin), Google Sites (BeresKos, Tampilin), dan versi pratinjau lama `72be15fd.pesandulu-kelompok7.pages.dev` (PesanDulu). Caption KelolaKos belum memuat tautan. Alamat lama itu masih bisa dibuka, tetapi pembayaran QRIS dan pelacakan UTM hanya ada di alamat Cloudflare.
 
 Saat menautkan dari iklan, tambahkan parameter UTM supaya sumber kunjungan tercatat, misalnya:
 

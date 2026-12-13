@@ -15,7 +15,6 @@ Kolom yang kosong belum bisa diisi: tayangan reels hanya terlihat di Insights da
 
 ## Minggu 1 (dicek 13 Desember 2026)
 
-- Empat reel tayang: PesanDulu (11 Des), Responin (11 Des), BeresKos (11 Des), dan Tampilin (12 Des).
-- Akun punya 3 pengikut. Reel PesanDulu mendapat 11 suka, Responin 1 suka, BeresKos 2 suka, Tampilin 2 suka, dan belum ada komentar. Angka suka PesanDulu dicek dari halaman reel-nya pada 13 Desember 2026.
-- Reel KelolaKos belum tayang.
+- Lima reel tayang: PesanDulu (11 Des), Responin (11 Des), BeresKos (11 Des), Tampilin (12 Des), dan KelolaKos (13 Des).
+- Akun punya 3 pengikut. Reel KelolaKos mendapat 14 suka dan 5 komentar, PesanDulu 11 suka, BeresKos 2 suka, Tampilin 2 suka, dan Responin 1 suka. Selain KelolaKos, belum ada komentar. Angka KelolaKos dan PesanDulu dicek dari halaman reel-nya pada 13 Desember 2026.
 - Bukti: [2026-12-13-profil-instagram.jpg](2026-12-13-profil-instagram.jpg)
