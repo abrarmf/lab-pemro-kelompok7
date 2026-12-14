@@ -6,14 +6,17 @@ Semua produk menerima pembayaran lewat halaman bayar QRIS (`bayar.html`). Setiap
 
 | Produk | Yang dijual | Pembayaran terverifikasi | Total | Dikembalikan |
 |---|---|---|---|---|
-| KelolaKos | Pro, Juragan | [isi dari riwayat QRIS] | [isi] | - |
-| PesanDulu | Pro, Bisnis | [isi dari riwayat QRIS] | [isi] | [isi] |
-| Tampilin | Setup Google Maps, Paket Tampil, Paket Laris | [isi dari riwayat QRIS] | [isi] | [isi] |
-| BeresKos | Paket Hemat, Reguler, Plus | [isi dari riwayat QRIS] | [isi] | [isi] |
-| Responin | Survei berbayar | [isi dari riwayat QRIS] | [isi] | [isi] |
+| KelolaKos | Pro, Juragan | 0 | Rp0 | - |
+| PesanDulu | Pro, Bisnis | 0 | Rp0 | - |
+| Tampilin | Setup Google Maps, Paket Tampil, Paket Laris | 0 | Rp0 | - |
+| BeresKos | Paket Hemat, Reguler, Plus | 0 | Rp0 | - |
+| Responin | Survei berbayar | 0 | Rp0 | - |
+| **Total** | | **0** | **Rp0** | - |
 
 Yang tidak dihitung: pembayaran uji coba oleh anggota kelompok dan pembayaran dari teman sekelas.
 
-Pengembalian uang: sesuai janji di halaman bayar, pembayaran untuk produk yang tidak dilanjutkan dikembalikan penuh. Tanggal pengembalian dicatat di kolom "Dikembalikan".
+Selama periode ini tidak ada pembayaran terverifikasi dari luar kelompok, sehingga pendapatan semua produk Rp0 dan langkah 1 aturan pemenang berakhir seri (lihat [perhitungan-pemenang.md](perhitungan-pemenang.md)).
+
+Pengembalian uang: sesuai janji di halaman bayar, pembayaran untuk produk yang tidak dilanjutkan dikembalikan penuh. Karena tidak ada pembayaran yang masuk, tidak ada uang yang perlu dikembalikan.
 
 Data pembeli tidak disimpan di repo. Lihat [penghapusan-data.md](penghapusan-data.md).

@@ -11,7 +11,7 @@ Satu baris per produk per minggu. Angka diambil di hari yang sama setiap minggu 
 | `pengunjung_landing` | Google Analytics 4 setelah ID-nya diisi di `config.js` tiap produk |
 | `pembayaran_terverifikasi` | Riwayat transaksi QRIS, dicocokkan dengan kode unik di nomor pesanan |
 
-Kolom yang kosong belum bisa diisi: tayangan reels hanya terlihat di Insights dari akun pemilik, dan penghitung pengunjung belum dipasang. Kolom kosong diisi dari sumber di atas, tidak diperkirakan.
+Kolom bertanda "-" tidak punya data: tayangan reels hanya terlihat di Insights dari akun pemilik, dan penghitung pengunjung belum dipasang. Angka yang tidak ada datanya tidak diperkirakan. Pembayaran terverifikasi minggu 1 adalah 0.
 
 ## Minggu 1 (dicek 13 Desember 2026)
 

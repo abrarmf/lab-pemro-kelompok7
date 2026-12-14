@@ -19,4 +19,4 @@ Peringkat 4 dari 5.
 
 ## Status
 
-Tidak dilanjutkan. Halaman tetap bisa dibuka sebagai arsip tugas sampai nilai keluar. Pembayaran yang masuk dikembalikan penuh dan dicatat di [ringkasan-penjualan.md](../ringkasan-penjualan.md).
+Tidak dilanjutkan. Halaman tetap bisa dibuka sebagai arsip tugas sampai nilai keluar. Tidak ada pembayaran terverifikasi, jadi tidak ada uang yang perlu dikembalikan ([ringkasan-penjualan.md](../ringkasan-penjualan.md)). Data dihapus pada 1 Januari 2027 ([penghapusan-data.md](../penghapusan-data.md)).

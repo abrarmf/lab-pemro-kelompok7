@@ -15,9 +15,9 @@ Data pengguna tidak pernah disimpan di repo ini.
 
 ## Rencana dan catatan penghapusan
 
-| Produk | Tindakan | Batas waktu | Dilakukan |
+| Produk | Tindakan | Batas waktu | Tanggal penghapusan |
 |---|---|---|---|
-| Responin, Tampilin, PesanDulu, BeresKos | Hapus chat konfirmasi pembeli, kosongkan KV PesanDulu, hapus catatan pesanan | Akhir semester | [isi tanggal] |
-| KelolaKos (dilanjutkan) | Kirim pemberitahuan data baru ke pengguna; yang tidak setuju dihapus | Sebelum ekspansi dimulai | [isi tanggal] |
+| Responin, Tampilin, PesanDulu, BeresKos | Hapus chat konfirmasi pembeli, kosongkan KV PesanDulu, hapus catatan pesanan | Akhir semester | 1 Januari 2027 |
+| KelolaKos (dilanjutkan) | Kirim pemberitahuan data baru ke pengguna; yang tidak setuju dihapus | Sebelum ekspansi dimulai | 1 Januari 2027 |
 
 Data di browser pengguna dihapus oleh pengguna sendiri dengan membersihkan data situs di browser.

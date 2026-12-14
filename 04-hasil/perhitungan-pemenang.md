@@ -41,7 +41,7 @@ Hari tayang dihitung dari tanggal tayang sampai 14 Desember, kedua tanggal ikut 
 | Responin | tidak terdefinisi (biaya Rp0) | 3 | 0,75 | 5,0% | 5 |
 | **Total** | | **60** | | **100%** | |
 
-Tampilin dan BeresKos sama-sama 4 interaksi. Seri diputus dengan interaksi per hari: Tampilin 1,33, BeresKos 1,00.
+Langkah 1: pendapatan terverifikasi kelima produk Rp0 ([ringkasan-penjualan.md](ringkasan-penjualan.md)), sehingga seri dan peringkat ditentukan langkah 2. Tampilin dan BeresKos sama-sama 4 interaksi. Seri diputus dengan interaksi per hari: Tampilin 1,33, BeresKos 1,00.
 
 ## Uji sensitivitas
 
@@ -60,7 +60,7 @@ Angka 13 Desember diambil dari [lembar metrik minggu 1](../03-pemasaran/metrik/m
 
 **Pemenang: KelolaKos**, dengan 37 interaksi dari satu reel (28 suka, 9 komentar), atau 61,7% dari seluruh interaksi kelima reel. KelolaKos unggul di semua ukuran pada uji sensitivitas, termasuk setelah disesuaikan dengan lama tayang.
 
-Bila [ringkasan-penjualan.md](ringkasan-penjualan.md) mencatat pendapatan terverifikasi untuk produk lain yang lebih besar dari KelolaKos, langkah 1 aturan didahulukan dan keputusan ini ditinjau ulang.
+Pendapatan terverifikasi semua produk Rp0, sehingga langkah 1 tidak mengubah hasil. Bila kelak ada pendapatan terverifikasi untuk produk lain yang lebih besar dari KelolaKos, langkah 1 didahulukan dan keputusan ini ditinjau ulang.
 
 ## Keterbatasan
 
