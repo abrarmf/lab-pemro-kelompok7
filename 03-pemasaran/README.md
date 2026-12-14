@@ -47,5 +47,5 @@ Setiap produk punya landing page di Cloudflare Pages dengan harga yang tercantum
 - [ ] Ubah akun ke mode profesional dan simpan tangkapan layar Insights tiap minggu.
 - [ ] Ganti tautan di caption dan bio ke alamat Cloudflare dengan parameter UTM.
 - [ ] Isi ID Google Analytics 4 di `config.js` tiap produk supaya pengunjung landing page terhitung.
-- [ ] Pastikan setiap angka di caption punya sumber. Caption Responin menyebut "70% mahasiswa"; tautkan sumbernya atau hapus angkanya.
+- [ ] Cantumkan sumber angka di caption. Angka "70% mahasiswa" di caption Responin berasal dari riset JakPat Januari 2025 (sumber T1 di laporan Tahap 2).
 - [ ] Cek nama kelima merek di PDKI (pdki-indonesia.dgip.go.id) dan simpan tangkapan layarnya.

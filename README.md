@@ -2,13 +2,15 @@
 
 Repositori project kelompok mata kuliah Lab Pemrograman. Project ini mencari masalah nyata di sekitar kita, mengubahnya menjadi produk startup teknologi, memasarkannya, lalu memilih satu produk terbaik berdasarkan return iklan (ROAS) untuk UAS.
 
+**Status: project selesai. Produk pemenang: [KelolaKos](https://kelolakos-kelompok7.pages.dev/)**, aplikasi manajemen kos, dengan 37 interaksi iklan (61,7% dari seluruh interaksi kelima produk). Lihat [04-hasil/](04-hasil/).
+
 ## Dokumen Progres
 
 Seluruh progres ditulis dan diperbarui di Google Docs:
 
 **[Project Lab Pemrograman Kelompok 7 (Google Docs)](https://docs.google.com/document/d/16aSvFR3YMYhze5wWnqOkAYhEtFiXd0POj03iUIaPNCU/edit?usp=sharing)**
 
-Tahap 1 ada di tab "Tab 1", Tahap 2 di tab "Tahap 2", Tahap 3 di tab "Tahap 3", dan Tahap 4 di tab "Tahap 4".
+Tahap 1 ada di tab "Tab 1", Tahap 2 di tab "Tahap 2", Tahap 3 di tab "Tahap 3", Tahap 4 di tab "Tahap 4", dan Tahap 5 beserta kesimpulan di tab "Tahap 5". Salinan PDF-nya ada di [laporan.pdf](laporan.pdf), dan slide presentasinya di [slide.pdf](slide.pdf).
 
 Akun pemasaran: **[@labpemogramankelompok7 di Instagram](https://www.instagram.com/labpemogramankelompok7/)**
 
@@ -28,7 +30,7 @@ Akun pemasaran: **[@labpemogramankelompok7 di Instagram](https://www.instagram.c
 | 2 | Analisis kelayakan bisnis (bisa disolusikan produk, kemauan membayar, pesaing, validasi pasar) | Selesai |
 | 3 | Membangun minimal 5 produk startup teknologi (website, mobile app, desktop app, IoT) | Selesai (versi uji coba, diperbarui) |
 | 4 | Memasarkan 5 produk secara organik atau berbayar | Selesai, lihat [03-pemasaran/](03-pemasaran/) |
-| 5 | Menentukan 1 winning product berdasarkan return iklan tertinggi | Belum |
+| 5 | Menentukan 1 winning product berdasarkan return iklan tertinggi | Selesai: KelolaKos, lihat [04-hasil/](04-hasil/) |
 
 ## Ringkasan Tahap 2
 
@@ -83,13 +85,43 @@ Isi folder [03-pemasaran/](03-pemasaran/):
 - [metrik/](03-pemasaran/metrik/): lembar metrik mingguan (CSV) dan tangkapan layar statistik
 - [konten/](03-pemasaran/konten/): sampul video iklan
 
-Pemenang di Tahap 5 dihitung dari pembayaran terverifikasi per produk. Setiap pembayaran QRIS punya nomor pesanan dan kode unik 3 digit, sehingga bisa dicocokkan dengan riwayat transaksi tanpa menyimpan data pembeli di repo.
+Setiap pembayaran QRIS punya nomor pesanan dan kode unik 3 digit, sehingga bisa dicocokkan dengan riwayat transaksi tanpa menyimpan data pembeli di repo.
+
+## Tahap 5: Produk Pemenang
+
+Pemenang ditentukan dengan aturan yang ditulis sejak awal project: return iklan (ROAS = pendapatan dari iklan / biaya iklan). Kelima iklan adalah konten organik dengan biaya Rp0, sehingga return iklan dibandingkan dari pendapatan terverifikasi lalu dari interaksi reel (suka + komentar), dengan interaksi per hari tayang sebagai pemutus seri.
+
+| Peringkat | Produk | Suka | Komentar | Interaksi | Per hari tayang |
+|---|---|---|---|---|---|
+| 1 | **KelolaKos** | 28 | 9 | 37 | 18,50 |
+| 2 | PesanDulu | 12 | 0 | 12 | 3,00 |
+| 3 | Tampilin | 4 | 0 | 4 | 1,33 |
+| 4 | BeresKos | 4 | 0 | 4 | 1,00 |
+| 5 | Responin | 3 | 0 | 3 | 0,75 |
+
+Data dicek 14 Desember 2026, dengan tangkapan layar di [04-hasil/metrik/](04-hasil/metrik/). KelolaKos unggul di semua ukuran pada uji sensitivitas.
+
+Isi folder [04-hasil/](04-hasil/):
+
+- [perhitungan-pemenang.md](04-hasil/perhitungan-pemenang.md): aturan, perhitungan ROAS dan return iklan, uji sensitivitas
+- [kenapa-kalah/](04-hasil/kenapa-kalah/): catatan untuk Responin, Tampilin, PesanDulu, dan BeresKos
+- [rencana-ekspansi.md](04-hasil/rencana-ekspansi.md): fitur berikutnya, kanal tambahan, model pendapatan, dan target 3 bulan KelolaKos
+- [ringkasan-penjualan.md](04-hasil/ringkasan-penjualan.md) dan [penghapusan-data.md](04-hasil/penghapusan-data.md)
+- [KENAPA-KAMI.md](KENAPA-KAMI.md): KelolaKos dibanding buku catatan, spreadsheet, dan Mamikos
+
+## Kesimpulan
+
+Dari 50 masalah di Tahap 1, lima dinilai layak di Tahap 2 dan dibangun menjadi produk yang bisa dicoba dan dibayar di Tahap 3. Kelimanya dipasarkan lewat satu video iklan per produk di Tahap 4, dan KelolaKos menjadi pemenang di Tahap 5. Pesan iklan yang paling berhasil adalah masalah sehari-hari yang jelas pemiliknya: pemilik kos yang masih mengelola data penghuni, pembayaran, dan kamar secara manual. Produk dengan skor riset tertinggi (Responin) justru mendapat interaksi paling rendah, sehingga validasi lewat pasar terbukti tetap perlu setelah riset meja.
 
 ## Struktur Repositori
 
 ```
 index.html        halaman utama yang menautkan kelima produk
 03-pemasaran/     akun, kalender konten, metrik mingguan, dan materi iklan Tahap 4
+04-hasil/         perhitungan pemenang, kenapa kalah, rencana ekspansi, penjualan, dan penghapusan data (Tahap 5)
+KENAPA-KAMI.md    alasan produk pemenang dibanding alternatifnya
+laporan.pdf       salinan PDF laporan lengkap Tahap 1 sampai 5
+slide.pdf         slide presentasi hasil akhir
 deploy-cloudflare.sh  deploy kelima produk dan halaman utama ke Cloudflare Pages
 products/
   _shared/        komponen bersama (base.css: tata letak HP/tablet/PC, kit.js: validasi, ikon, pelacakan,
