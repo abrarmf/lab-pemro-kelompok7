@@ -113,6 +113,28 @@ Isi folder [04-hasil/](04-hasil/):
 
 Dari 50 masalah di Tahap 1, lima dinilai layak di Tahap 2 dan dibangun menjadi produk yang bisa dicoba dan dibayar di Tahap 3. Kelimanya dipasarkan lewat satu video iklan per produk di Tahap 4, dan KelolaKos menjadi pemenang di Tahap 5. Pesan iklan yang paling berhasil adalah masalah sehari-hari yang jelas pemiliknya: pemilik kos yang masih mengelola data penghuni, pembayaran, dan kamar secara manual. Produk dengan skor riset tertinggi (Responin) justru mendapat interaksi paling rendah, sehingga validasi lewat pasar terbukti tetap perlu setelah riset meja.
 
+## Cara Menjalankan
+
+**Versi online (tanpa instalasi):** buka https://lab-pemro-kelompok7.pages.dev/ lalu pilih produk. Produk pemenang langsung di https://kelolakos-kelompok7.pages.dev/.
+
+**Dari salinan repo (lokal):** semua produk berupa situs statis HTML, CSS, dan JavaScript, sehingga tidak perlu instalasi paket. Data yang dimasukkan tersimpan di browser (`localStorage`).
+
+```bash
+git clone https://github.com/abrarmf/lab-pemro-kelompok7.git
+cd lab-pemro-kelompok7
+python -m http.server 8000
+```
+
+Lalu buka di browser:
+
+- Halaman utama: http://localhost:8000/
+- KelolaKos: http://localhost:8000/products/kelolakos/
+- Responin, Tampilin, PesanDulu, BeresKos: ganti `kelolakos` dengan `responin`, `tampilin`, `pesandulu`, atau `bereskos`
+
+Server harus dijalankan dari folder root repo karena setiap produk memuat `../_shared/`. Tanpa Python, bisa juga memakai `npx serve .` atau ekstensi Live Server di VS Code. Fitur "Sinkron pesanan online" PesanDulu memakai Cloudflare Pages Functions dan KV, jadi hanya aktif di versi online; fitur lainnya berjalan penuh secara lokal.
+
+**Deploy ulang ke Cloudflare Pages:** `npx wrangler login`, lalu `bash deploy-cloudflare.sh`.
+
 ## Struktur Repositori
 
 ```
